@@ -1,0 +1,101 @@
+{
+  "links": [
+    { "href": "#pipeline", "label": "End-to-end" },
+    { "href": "#skills", "label": "Tech Stack" },
+    { "href": "#projects", "label": "Projects" },
+    { "href": "#experience", "label": "Experience" },
+    { "href": "#education", "label": "Education" },
+    { "href": "#contact", "label": "Contact" }
+  ],
+  "code": [
+    ["design", "\"Figma · UX/UI\""],
+    ["frontend", "[\"React\",\"Next.js\",\"TS\"]"],
+    ["backend", "[\"Node\",\"Express\",\"REST\"]"],
+    ["data", "[\"SQL\",\"MongoDB\"]"],
+    ["ai", "[\"Sypha\",\"Claude\",\"Copilot\"]"],
+    ["ships", "\"design → deploy\""]
+  ],
+  "navigation": {
+    "resume": "Resume",
+    "atsResume": "ATS resume",
+    "viewResume": "View resume",
+    "viewProjects": "View projects",
+    "linkedin": "LinkedIn",
+    "github": "GitHub",
+    "live": "psolutions.co.in",
+    "brandSubline": "Frontend & Full-Stack · 4+ Yrs",
+    "menu": "Menu",
+    "toggleTheme": "Toggle dark or light theme",
+    "primaryNavigation": "Primary",
+    "homeSuffix": "home"
+  },
+  "labels": {
+    "badge": "Open to frontend, full-stack & FinTech roles",
+    "domainTags": ["Core banking UI", "Maker-checker & audit trails", "RBI / KYC workflows", "Loan servicing", "Vouchers", "XAML-to-React migration", "RDL / MIS reporting"],
+    "rolePrefix": "I work as a",
+    "developerSnapshot": "Developer snapshot",
+    "developerFile": "developer.ts",
+    "pipelineEyebrow": "End to end",
+    "pipelineTitle": "From design to a production-ready frontend",
+    "pipelineDescription": "A frontend-focused developer who follows the full delivery flow, works with APIs and data, and is building stronger backend and SQL proof projects.",
+    "skillsEyebrow": "Technical arsenal",
+    "skillsTitle": "Skills across the stack",
+    "projectsEyebrow": "Selected work",
+    "projectsTitle": "Projects & case studies",
+    "projectDetails": "Architecture & role",
+    "projectHighlights": "Key highlights",
+    "projectClose": "Close project details",
+    "educationColumn": "Education",
+    "certificationsColumn": "Certifications & credentials",
+    "certificationsEyebrow": "Continuous upskilling",
+    "experienceEyebrow": "Professional journey",
+    "experienceTitle": "Experience",
+    "educationEyebrow": "Foundation",
+    "educationTitle": "Education & credentials",
+    "contactEyebrow": "Let’s build together",
+    "contactTitle": "Need a developer who ships design to deployment?",
+    "contactDescription": "Open to frontend, full-stack and React/Next.js roles: Mumbai, hybrid or remote.",
+    "messageLinkedIn": "Message on LinkedIn",
+    "current": "Current",
+    "yearsSuffix": "4+ years",
+    "codeKeyword": "const"
+  },
+  "filters": [
+    ["all", "All"],
+    ["fintech", "FinTech & enterprise"],
+    ["fullstack", "Full-stack"],
+    ["ux", "UX/UI"]
+  ],
+  "form": {
+    "name": "Name",
+    "email": "Email",
+    "message": "Message",
+    "send": "Send message",
+    "emailDirect": "Email directly",
+    "nameError": "Please enter your name.",
+    "emailError": "Enter a valid email.",
+    "messageError": "Add a few more details.",
+    "openingEmail": "Your email app should open. If not, email",
+    "subject": "Portfolio enquiry from",
+    "ariaLabel": "Contact form"
+  },
+  "controls": {
+    "resumeRole": "Resume role animation",
+    "pauseRole": "Pause role animation",
+    "resumePipeline": "Resume pipeline animation",
+    "pausePipeline": "Pause pipeline animation",
+    "resumeStages": "Resume stages",
+    "pauseStages": "Pause stages",
+    "print": "Print / Save as PDF",
+    "filterProjects": "Filter projects"
+  },
+  "resume": {
+    "back": "← Portfolio",
+    "summary": "Summary",
+    "skills": "Skills",
+    "experience": "Experience",
+    "projects": "Projects",
+    "education": "Education & certifications"
+  },
+  "resumeStack": "React, Next.js, TypeScript, Node.js, SQL"
+}

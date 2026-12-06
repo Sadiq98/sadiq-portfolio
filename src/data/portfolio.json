@@ -1,0 +1,49 @@
+{
+  "roles": ["Frontend Engineer", "React Developer", "Next.js Developer", "AI-Assisted Developer"],
+  "stats": [
+    { "v": 4, "s": "+", "l": "Years in production" },
+    { "v": 3, "s": "", "l": "Production employers" },
+    { "v": 2, "s": "", "l": "Core practice areas" }
+  ],
+  "stages": [
+    { "k": "Design", "t": "Figma · responsive UI", "d": "Translate flows and visual specifications into reusable interfaces." },
+    { "k": "Frontend", "t": "React · Next.js · TypeScript", "d": "Build maintainable components, interactions and state flows." },
+    { "k": "Backend", "t": "Node.js · Express · REST", "d": "Learned API integration and service contracts; building proof APIs now." },
+    { "k": "Data", "t": "MongoDB · SQL practice", "d": "Working with app data; SQL-backed projects are in the build proof section." },
+    { "k": "Quality", "t": "Testing · Git · deployment", "d": "Use review, browser validation and deployment workflows to ship changes." }
+  ],
+  "skills": [
+    { "icon": "◧", "title": "Frontend & UI", "blurb": "Interfaces built for real workflows.", "status": "Production", "items": ["React", "Next.js", "TypeScript", "Redux Toolkit", "Tailwind CSS", "Material UI", "Framer Motion", "Figma"] },
+    { "icon": "⚙", "title": "Backend & APIs", "blurb": "Backend fundamentals and API integration.", "status": "Building", "items": ["Node.js", "Express", "REST APIs", "JWT concepts", "Role-based UI flows", "Axios"] },
+    { "icon": "▤", "title": "Data", "blurb": "Document data and SQL learning projects.", "status": "Building", "items": ["MongoDB", "SQL basics", "Schema modeling", "API-backed data flows"] },
+    { "icon": "✦", "title": "AI-Assisted Engineering", "blurb": "Using AI as part of the delivery workflow.", "status": "Current", "items": ["Sypha AI (current company use)", "GitHub Copilot", "Claude", "AI-assisted refactoring"] },
+    { "icon": "⛭", "title": "Testing & Deployment", "blurb": "From review to a deployed change.", "status": "Production", "items": ["Git & code review", "Browser testing", "Azure DevOps", "GitLab", "Cloudflare Workers"] },
+    { "icon": "◈", "title": "FinTech Frontends", "blurb": "Experience inside banking software teams.", "status": "Current", "items": ["Core banking UI", "React/XAML migration", "KYC screens", "Maker-checker flows", "Audit trails", "RBAC"] },
+    { "icon": "⌘", "title": "System Design", "blurb": "Actively building architecture fundamentals.", "status": "Upskilling", "items": ["Caching concepts", "State architecture", "Scalability", "Frontend system design", "Distributed systems"] }
+  ],
+  "projects": [
+    { "title": "Banking UI Modernization", "cat": "fintech", "kind": "Enterprise · Finacus Solutions", "desc": "Frontend work converting legacy XAML screens to the team's React component structure.", "points": ["Built React screens for customer, account and KYC workflows using the team's class and JSX conventions.", "Used Hooks and TypeScript on a recent screen while following existing component and state patterns.", "Used Sypha AI, GitHub Copilot and code review for implementation support; team testing and approval processes remained in place."], "tags": ["React", "JavaScript", "Redux", "TypeScript", "Sypha AI"] },
+    { "title": "Phoenix Solutions Platform", "cat": "fullstack", "kind": "Live production site", "desc": "Responsive, SEO-minded commercial site for home automation and IT services.", "points": ["Modular component system with Tailwind CSS and Framer Motion.", "Tuned mobile performance for lead generation.", "Accessible, interactive service showcases."], "tags": ["React", "Vite", "Tailwind CSS", "Framer Motion"], "href": "https://psolutions.co.in/", "hrefLabel": "psolutions.co.in" },
+    { "title": "Tovlo", "cat": "fullstack", "kind": "Product UI · Figma to production", "desc": "A real design-to-deployment project implemented from Figma and shipped through GitLab and Cloudflare.", "points": ["Converted approved Figma screens into reusable frontend components.", "Used GitLab for source/deployment workflow and Cloudflare for hosting delivery.", "Public repository is available; live and Figma URLs are being added once final sharing permissions are confirmed."], "tags": ["Figma", "React", "GitLab", "Cloudflare"], "href": "https://github.com/Sadiq98/Tovlo", "hrefLabel": "GitHub repository" },
+    { "title": "Loan EMI Tracker", "cat": "fullstack", "kind": "Proof project · build roadmap", "desc": "Small Next.js + Express + MongoDB app planned to demonstrate JWT auth and a real EMI schedule API.", "points": ["Next.js frontend, Express API, MongoDB models and JWT-protected CRUD.", "Amortization schedule endpoint plus one Playwright register-to-schedule test.", "Follow the focused setup in PROJECTS-GUIDE.md; publish only after it is live."], "tags": ["Next.js", "Express", "MongoDB", "JWT", "Playwright"], "href": "https://github.com/Sadiq98", "hrefLabel": "Build guide" },
+    { "title": "Mini Ledger API", "cat": "fullstack", "kind": "Proof project · build roadmap", "desc": "Small SQL-backed Express API planned to demonstrate atomic transfers and indexed statement queries.", "points": ["Postgres schema, account/transfer endpoints and row-level transaction handling.", "Compare EXPLAIN ANALYZE before and after a composite statement index.", "Follow the focused setup in PROJECTS-GUIDE.md and document the measured plan."], "tags": ["Express", "PostgreSQL", "Transactions", "EXPLAIN ANALYZE"], "href": "https://github.com/Sadiq98", "hrefLabel": "Build guide" },
+    { "title": "Nykaa Fashion: Stories & Reels", "cat": "ux", "kind": "UX/UI case study · Figma", "desc": "Shoppable Stories and Reels to lift product discovery and checkout conversion.", "points": ["Competitive research to find gaps in discovery flows.", "Interactive flow with embedded “Shop Now” CTAs."], "tags": ["Figma", "UX research", "Conversion design"] }
+  ],
+  "experience": [
+    { "role": "Software Developer", "co": "Finacus Solutions Pvt. Ltd.", "where": "Mumbai · FinCORE Core Banking", "when": "Feb 2025 – Present", "current": true, "bullets": ["Converting legacy XAML screens such as KYC registry, loan servicing and product master into React using the team's component architecture.", "Most screens use the team's class-based JSX pattern and Redux Toolkit integration; use Hooks and TypeScript on a recent screen.", "Currently uses Sypha AI internally for implementation support, refactoring and test scaffolding; review and release steps remain part of team delivery."], "stack": ["React", "Redux Toolkit", "JavaScript", "TypeScript"] },
+    { "role": "Software Developer", "co": "Bitmantics", "where": "Mumbai · Custom web applications", "when": "Sep 2022 – Jan 2025", "current": false, "bullets": ["Built React and Next.js interfaces for healthcare, EdTech and e-commerce projects based on Figma specifications.", "Created responsive layouts with Tailwind CSS and Material UI and integrated REST API responses.", "Worked with backend teams on API contracts and supported frontend deployments through Git-based workflows."], "stack": ["React", "Next.js", "Node.js", "MongoDB", "Tailwind"] },
+    { "role": "Software Developer Intern", "co": "Apical IT Solutions Ltd.", "where": "Mumbai · Enterprise cloud", "when": "Jan 2022 – Jun 2022", "current": false, "bullets": ["Built responsive React, Bootstrap and CSS3 interfaces for Azure-hosted enterprise apps.", "Implemented Azure AD / OAuth authentication and role-based routing; integrated REST APIs and data layers."], "stack": ["React", "Azure AD", "REST"] }
+  ],
+  "education": [
+    { "t": "Master of Computer Applications", "d": "VESIT · University of Mumbai", "when": "2019–2022", "meta": "CGPA 7.9/10 · During MCA: Jan–Jun 2022 internship" },
+    { "t": "B.Sc. in Information Technology", "d": "University of Mumbai", "when": "2015–2018" }
+  ],
+  "certifications": [
+    { "t": "UX Design Professional", "d": "Growth School", "kind": "UX" },
+    { "t": "React & Redux", "d": "Knowledge Gate", "kind": "Frontend" },
+    { "t": "TypeScript", "d": "Frontend development", "kind": "Frontend" },
+    { "t": "Modern JavaScript", "d": "Simplilearn", "kind": "Frontend" },
+    { "t": "Python & Data Analysis", "d": "ShapeAI", "kind": "Data" }
+  ],
+  "marquee": ["React", "Next.js", "TypeScript", "Redux Toolkit", "Tailwind CSS", "Figma", "Node.js", "MongoDB"]
+}
