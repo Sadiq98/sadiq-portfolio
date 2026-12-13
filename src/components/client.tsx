@@ -721,7 +721,27 @@ export function ContactForm({ email }: { email: string }) {
         <button className="btn p" type="submit">
           <Icon name="send" size={16} />{ui.form.send}
         </button>
-        <a className="btn" href={site.whatsapp} target="_blank" rel="noopener noreferrer">
+        <a
+          className="btn whatsapp-link"
+          href={`${site.whatsapp}?text=${encodeURIComponent(ui.form.whatsappMessage)}`}
+          target="_blank"
+          rel="noopener noreferrer"
+          onClick={(event) => {
+            const form = event.currentTarget.closest("form");
+            if (!form) return;
+            const values = new FormData(form);
+            const details = [
+              String(values.get("name") || "").trim() &&
+                `${ui.form.name}: ${String(values.get("name")).trim()}`,
+              String(values.get("email") || "").trim() &&
+                `${ui.form.email}: ${String(values.get("email")).trim()}`,
+              String(values.get("message") || "").trim() &&
+                `${ui.form.message}: ${String(values.get("message")).trim()}`,
+            ].filter(Boolean);
+            const message = [ui.form.whatsappMessage, ...details].join("\n\n");
+            event.currentTarget.href = `${site.whatsapp}?text=${encodeURIComponent(message)}`;
+          }}
+        >
           <Icon name="whatsapp" size={17} />{ui.form.whatsapp}
         </a>
       </div>
