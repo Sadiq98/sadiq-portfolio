@@ -1,5 +1,5 @@
 {
-  "title": "Frontend Developer",
+  "title": "Software Developer",
   "keywords": ["Frontend Developer", "Full-Stack Developer", "React", "Next.js", "TypeScript", "Node.js", "SQL", "MongoDB", "UX/UI", "AI engineering", "Mumbai"],
   "locale": "en_IN",
   "jobTitle": "Software Developer",
@@ -12,6 +12,6 @@
   "resumeTitle": "Resume",
   "resumeDescriptionPrefix": "ATS-friendly resume of",
   "portfolioSuffix": "Portfolio",
-  "ogAlt": "Sadiq Shaikh: Frontend & Full-Stack Developer",
+  "ogAlt": "Sadiq Shaikh: Software Developer | React.js & FinTech",
   "ogPipeline": "Design · Frontend · Backend · SQL · AI · Deploy"
 }

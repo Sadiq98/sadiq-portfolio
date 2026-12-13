@@ -2,12 +2,17 @@
   "url": "https://sadiqshaikh.dev",
   "name": "Sadiq Shaikh",
   "initials": "SS",
+  "avatar": "/profile.jpg",
   "title": "Frontend & Full-Stack Developer",
   "location": "Mumbai, India",
   "email": "sadiqshaikh98ss@gmail.com",
+  "whatsapp": "https://wa.me",
   "linkedin": "https://www.linkedin.com/in/sadiq-shaikh-/",
   "github": "https://github.com/Sadiq98",
   "live": "https://psolutions.co.in/",
-  "description": "Sadiq Shaikh is a frontend-focused developer with 4+ years of React, Next.js, TypeScript and FinTech experience in Mumbai.",
-  "summary": "Software developer with 4+ years of experience building React and Next.js interfaces, responsive UI systems and FinTech workflows. Combining MCA engineering fundamentals, Growth School UX learning, Playwright testing and dual AI workflows: Sypha AI for enterprise development and Claude/Copilot for personal learning projects."
+  "description": "Sadiq Shaikh is a Frontend & Full-Stack Developer in Mumbai with 4+ years of experience building React, Next.js, TypeScript, and FinTech web applications.",
+  "summary": [
+    "Software Developer with 4+ years of experience owning the full lifecycle—from Growth School UX design principles to resilient React, Next.js, TypeScript, and MERN deployments.",
+    "Proven track record shipping responsive UI systems and mission-critical FinTech workflows, backed by MCA engineering fundamentals, Playwright E2E testing, and AI-accelerated workflows."
+  ]
 }
