@@ -1,76 +1,133 @@
 {
   "links": [
-    { "href": "#expertise", "label": "Tech Stack" },
-    { "href": "#projects", "label": "Projects" },
-    { "href": "#experience", "label": "Experience" },
-    { "href": "#education", "label": "Education" },
-    { "href": "#contact", "label": "Contact" }
+    {
+      "href": "#about",
+      "label": "About"
+    },
+    {
+      "href": "#expertise",
+      "label": "Skills"
+    },
+    {
+      "href": "#experience",
+      "label": "Experience"
+    },
+    {
+      "href": "#projects",
+      "label": "Projects"
+    },
+    {
+      "href": "#certifications",
+      "label": "Certifications"
+    },
+    {
+      "href": "#contact",
+      "label": "Contact"
+    }
   ],
   "navigation": {
     "viewResume": "View resume",
     "linkedin": "LinkedIn",
     "github": "GitHub",
-    "brandSubline": "Software Developer",
+    "brandSubline": "Frontend-Focused Full-Stack Developer",
     "menu": "Menu",
     "closeMenu": "Close menu",
     "toggleTheme": "Toggle dark or light theme",
     "primaryNavigation": "Primary",
     "homeSuffix": "home",
-    "profileAriaLabel": "Developer profile",
+    "whatsapp": "WhatsApp",
+    "profileAriaLabel": "Developer snapshot",
     "resumeDialog": "Resume preview",
     "closeResume": "Close resume preview"
   },
   "labels": {
     "availability": "Open to Frontend / Full-Stack Roles · Hybrid / Remote",
-    "heroRole": "Frontend & Full-Stack Developer · FinTech",
+    "heroRole": "Frontend-Focused Full-Stack Developer",
     "viewFeatured": "Featured Work",
     "resumePreview": "View Resume",
-    "profileFile": "engineering-profile.ts",
-    "productionReady": "Production experience",
-    "expertiseEyebrow": "Technical arsenal",
-    "expertiseTitle": "Core expertise & tech stack",
-    "expertiseSub": "Enterprise FinTech systems, modern web engineering and continuously expanding system design knowledge.",
-    "projectsEyebrow": "Case studies & live deployments",
-    "projectsTitle": "Selected projects & case studies",
-    "experienceEyebrow": "Professional journey",
-    "experienceTitle": "Professional experience",
+    "profileFile": "developer-profile.ts",
+    "productionReady": "Frontend focus",
+    "heroTags": [
+      "FinTech · Core Banking",
+      "XAML → React",
+      "Figma → Production",
+      "Year-end support"
+    ],
+    "aboutEyebrow": "About",
+    "aboutTitle": "Frontend engineer, from legacy banking screens to live products",
+    "workflowTitle": "How I work",
+    "expertiseEyebrow": "At a glance",
+    "expertiseTitle": "Skills & tools",
+    "expertiseSub": "A frontend-first toolkit for product UI, API integration, and production support.",
+    "projectsEyebrow": "Selected work",
+    "projectsTitle": "Projects & case studies",
+    "experienceEyebrow": "4+ years · FinTech · Client delivery",
+    "experienceTitle": "Experience",
     "educationEyebrow": "Foundation",
     "educationTitle": "Education & certifications",
     "educationColumn": "Education",
     "certificationsColumn": "Certifications",
     "contactEyebrow": "Get in touch",
-    "contactTitle": "Looking for a frontend or full-stack developer with FinTech experience?",
-    "contactDescription": "Open to frontend and full-stack opportunities in Mumbai, hybrid, or remote.",
-    "footerRole": "Software Developer",
+    "contactTitle": "Let’s talk about frontend work.",
+    "contactDescription": "Frontend-focused roles · Mumbai, hybrid, or remote.",
+    "footerRole": "Frontend-Focused Full-Stack Developer",
     "footerLocation": "Mumbai, India",
-    "projectDetails": "Architecture & role",
+    "projectDetails": "Project details",
     "projectHighlights": "Key highlights",
     "projectClose": "Close project details",
+    "viewSource": "View source",
     "messageLinkedIn": "Message on LinkedIn",
     "current": "Current",
-    "yearsSuffix": "4+ years"
+    "yearsSuffix": "4+ years",
+    "skillsTablist": "Skill categories",
+    "skillsCount": "skills",
+    "contactStatus": "Open to frontend roles · Mumbai, hybrid or remote",
+    "viewCredential": "View credential",
+    "viewCredentialAria": "View {name} credential",
+    "callAria": "Call {phone}"
   },
   "filters": [
-    ["all", "All"],
-    ["fintech", "FinTech & enterprise"],
-    ["frontend", "Frontend"],
-    ["fullstack", "Full-stack"],
-    ["ux", "UX/UI"],
-    ["ai", "AI & automation"]
+    [
+      "all",
+      "All"
+    ],
+    [
+      "frontend",
+      "Frontend"
+    ],
+    [
+      "fullstack",
+      "Full-stack"
+    ],
+    [
+      "ux",
+      "UX/UI"
+    ],
+    [
+      "academic",
+      "Academic"
+    ]
   ],
   "form": {
     "name": "Name",
     "email": "Email",
     "message": "Message",
-    "send": "Email",
-    "emailDirect": "Email",
+    "send": "Send via WhatsApp",
+    "emailDirect": "Copy email",
     "whatsapp": "Chat on WhatsApp",
-    "whatsappMessage": "Hi Sadiq! I found your portfolio and would like to connect about a frontend or full-stack opportunity.",
+    "whatsappMessage": "Hi Sadiq! I found your portfolio and would like to connect.",
     "nameError": "Please enter your name.",
     "emailError": "Enter a valid email.",
     "messageError": "Add a few more details.",
-    "openingEmail": "If your email app does not open, email",
-    "subject": "Portfolio enquiry from",
+    "whatsappSent": "WhatsApp opened with your message. Review and send it there.",
+    "popupBlocked": "Pop-up blocked. Use the WhatsApp button below to continue.",
+    "emailCopied": "Email address copied.",
+    "copyFailed": "Could not copy automatically. You can email",
+    "copyEmail": "Copy email",
+    "copyShort": "Copy",
+    "copiedShort": "Copied ✓",
+    "copyEmailAria": "Copy email address",
+    "emailCopiedAria": "Email copied",
     "ariaLabel": "Contact form",
     "nameRequired": "Name is required.",
     "emailRequired": "Email is required.",
@@ -80,17 +137,19 @@
     "messageErrorId": "contact-message-error"
   },
   "controls": {
-    "print": "Print / Save as PDF",
+    "print": "Print",
+    "downloadPdf": "Download PDF",
     "filterProjects": "Filter projects"
   },
   "resume": {
     "back": "← Portfolio",
+    "whatsapp": "WhatsApp",
+    "call": "Call",
     "summary": "Professional Summary",
     "skills": "Technical Skills",
     "experience": "Professional Experience",
-    "projects": "Projects",
     "education": "Education",
     "certifications": "Certifications"
   },
-  "resumeStack": "Next.js · TypeScript · MERN"
+  "resumeStack": "React · TypeScript · Frontend Development"
 }

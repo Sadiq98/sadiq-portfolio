@@ -1,18 +1,23 @@
 {
-  "url": "https://sadiqshaikh.dev",
+  "url": "https://sadiqshaikh-portfolio.vercel.app",
   "name": "Sadiq Shaikh",
   "initials": "SS",
   "avatar": "/profile.jpg",
-  "title": "Frontend & Full-Stack Developer",
+  "title": "Frontend-Focused Full-Stack Developer",
   "location": "Mumbai, India",
+  "phoneCountryCode": "+91",
   "email": "sadiqshaikh98ss@gmail.com",
+  "whatsappPhone": "9967286418",
+  "callPhone": "9619175032",
   "whatsapp": "https://wa.me/919967286418",
   "linkedin": "https://www.linkedin.com/in/sadiq-shaikh-/",
   "github": "https://github.com/Sadiq98",
   "live": "https://psolutions.co.in/",
-  "description": "Sadiq Shaikh is a Frontend & Full-Stack Developer in Mumbai with 4+ years of experience building React, Next.js, TypeScript, and FinTech web applications.",
-  "summary": [
-    "Software Developer with 4+ years of experience owning the full lifecycle—from Growth School UX design principles to resilient React, Next.js, TypeScript, and MERN deployments.",
-    "Proven track record shipping responsive UI systems and mission-critical FinTech workflows, backed by MCA engineering fundamentals, Playwright E2E testing, and AI-accelerated workflows."
-  ]
+  "description": "Frontend-focused developer with 4+ years building React and TypeScript applications and modernizing enterprise banking interfaces.",
+"summary": [
+  "Frontend-focused full-stack developer with 4+ years of experience driving end-to-end web delivery—from UX/UI design to resilient React, TypeScript, Next.js, and MERN deployments on Azure—backed by Playwright testing and AI-assisted workflows (Sypha AI, Copilot, Claude).",
+  "Currently building FinCORE core banking interfaces across 20+ banks, modernizing legacy XAML screens into scalable React architectures for Customer Onboarding, KYC, loans, and compliance workflows."
+]
+
+
 }

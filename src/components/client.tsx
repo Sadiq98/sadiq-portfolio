@@ -2,9 +2,7 @@
 import {
   AnimatePresence,
   MotionConfig,
-  animate,
   motion,
-  useInView,
   useScroll,
   useSpring,
 } from "framer-motion";
@@ -17,11 +15,12 @@ import {
   type FormEvent,
 } from "react";
 import Image from "next/image";
-import type { Project } from "@/data/portfolio";
+import Link from "next/link";
+import type { Certification, Education, Project, SiteProfile, SkillCategory } from "@/data/portfolio";
+import { ResumeIdentity, ResumeSections } from "@/components/resume-sections";
 import {
   site,
-  skills,
-  projects,
+  resumeSkills,
   experience,
   education,
   certifications,
@@ -29,6 +28,10 @@ import {
 import ui from "@/data/ui.json";
 import siteJson from "@/data/site.json";
 
+const DEV = "https://cdn.jsdelivr.net/gh/devicons/devicon/icons";
+const INV = new Set(["nextjs", "github"]);
+const RING_IN: [string, string][] = [["React","react"],["TypeScript","typescript"],["Redux","redux"],["Next.js","nextjs"]];
+const RING_OUT: [string, string][] = [["Azure","azure"],["Figma","figma"],["Node.js","nodejs"],["MongoDB","mongodb"],["GitLab","gitlab"]];
 type IconName =
   | "arrow"
   | "certificate"
@@ -40,6 +43,7 @@ type IconName =
   | "github"
   | "graduation"
   | "linkedin"
+  | "phone"
   | "send"
   | "whatsapp";
 
@@ -83,6 +87,9 @@ export function Icon({ name, size = 18 }: { name: IconName; size?: number }) {
       break;
     case "linkedin":
       shape = <path fill="currentColor" d="M5.2 3.4a2.1 2.1 0 1 1 0 4.2 2.1 2.1 0 0 1 0-4.2ZM3.4 9h3.7v11.6H3.4V9Zm5.9 0h3.5v1.6h.1c.5-.9 1.7-1.9 3.5-1.9 3.8 0 4.5 2.5 4.5 5.7v6.2h-3.7v-5.5c0-1.3 0-3-1.9-3s-2.2 1.4-2.2 2.9v5.6H9.3V9Z" />;
+      break;
+    case "phone":
+      shape = <path {...common} d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2Z" />;
       break;
     case "send":
       shape = <><path {...common} d="m22 2-7 20-4-9-9-4 20-7Z" /><path {...common} d="M22 2 11 13" /></>;
@@ -155,31 +162,6 @@ export function Reveal({
       {children}
     </motion.div>
   );
-}
-
-export function Counter({
-  to,
-  suffix = "",
-  decimals = 0,
-}: {
-  to: number;
-  suffix?: string;
-  decimals?: number;
-}) {
-  const ref = useRef<HTMLSpanElement>(null);
-  const inView = useInView(ref, { once: true });
-  useEffect(() => {
-    if (!inView) return;
-    const c = animate(0, to, {
-      duration: 1.4,
-      ease: "easeOut",
-      onUpdate: (v) => {
-        if (ref.current) ref.current.textContent = v.toFixed(decimals) + suffix;
-      },
-    });
-    return () => c.stop();
-  }, [decimals, inView, to, suffix]);
-  return <span ref={ref}>{to.toFixed(decimals)}{suffix}</span>;
 }
 
 export function ResumeDrawer({
@@ -260,69 +242,14 @@ export function ResumeDrawer({
               </div>
             </div>
             <div className="resume resume-drawer-content">
-              <h1>{site.name}</h1>
-              <p className="rt">
-                {site.title}
-              </p>
-              <p>
-                {site.location} · <a href={`mailto:${site.email}`}>{site.email}</a>
-              </p>
-              <p>
-                <a href={site.linkedin} target="_blank" rel="noopener noreferrer">
-                  {site.linkedin.replace("https://", "")}
-                </a>
-                {" · "}
-                <a href={site.github} target="_blank" rel="noopener noreferrer">
-                  {site.github.replace("https://", "")}
-                </a>
-              </p>
-              <h2>{ui.resume.summary}</h2>
-              <p>
-                {Array.isArray(site.summary)
-                  ? site.summary.join(" ")
-                  : site.summary}
-              </p>
-              <h2>{ui.resume.skills}</h2>
-              {skills.map((skill) => (
-                <p key={skill.title}>
-                  <strong>{skill.title}:</strong> {skill.items.join(", ")}
-                </p>
-              ))}
-              <h2>{ui.resume.experience}</h2>
-              {experience.map((item) => (
-                <div className="item" key={item.co}>
-                  <div className="jh">
-                    <h3>
-                      {item.role}, {item.co} ({item.where})
-                    </h3>
-                    <span>{item.when}</span>
-                  </div>
-                  <ul>
-                    {item.bullets.map((bullet) => (
-                      <li key={bullet}>{bullet}</li>
-                    ))}
-                  </ul>
-                </div>
-              ))}
-              <h2>{ui.resume.projects}</h2>
-              {projects.map((project) => (
-                <p key={project.title}>
-                  <strong>{project.title} ({project.status ?? project.kind}):</strong> {project.desc}
-                </p>
-              ))}
-              <h2>{ui.resume.education}</h2>
-              {education.map((item) => (
-                <p key={item.t}>
-                  <strong>{item.t}</strong>, {item.d} · {item.when}
-                  {item.meta ? ` · ${item.meta}` : ""}
-                </p>
-              ))}
-              <h2>{ui.resume.certifications}</h2>
-              {certifications.map((item) => (
-                <p key={item.t}>
-                  <strong>{item.t}</strong>, {item.d}
-                </p>
-              ))}
+              <ResumeIdentity site={site} />
+              <ResumeSections
+                summary={Array.isArray(site.summary) ? site.summary.join(" ") : site.summary}
+                skills={resumeSkills}
+                experience={experience}
+                education={education}
+                certifications={certifications}
+              />
             </div>
           </motion.aside>
         </div>
@@ -351,9 +278,9 @@ export function Header({
     <header className="top">
       <motion.div className="progress" style={{ scaleX: sx }} />
       <div className="wrap nav">
-        <a
+        <Link
           className="brand"
-          href="#top"
+          href="/"
           aria-label={`${siteJson.name}, ${ui.navigation.homeSuffix}`}
         >
           <Image
@@ -368,7 +295,7 @@ export function Header({
             <strong>{siteJson.name}</strong>
             <small>{ui.navigation.brandSubline}</small>
           </span>
-        </a>
+        </Link>
         <nav className="links" aria-label={ui.navigation.primaryNavigation}>
           {links.map((l) => (
             <a key={l.href} href={l.href}>
@@ -502,7 +429,7 @@ export function ProjectGrid({ projects }: { projects: Project[] }) {
                 key={p.title}
                 className="card spot proj"
                 onMouseMove={spotMove}
-                initial={{ opacity: 0, scale: 0.96 }}
+                initial={false}
                 animate={{ opacity: 1, scale: 1 }}
                 exit={{ opacity: 0, scale: 0.96 }}
                 transition={{ duration: 0.3 }}
@@ -579,16 +506,6 @@ export function ProjectGrid({ projects }: { projects: Project[] }) {
                 </div>
 
                 <div className="row">
-                  <button
-                    type="button"
-                    className="details-btn"
-                    onClick={(event) => {
-                      projectTriggerRef.current = event.currentTarget;
-                      setSelected(p);
-                    }}
-                  >
-                    {ui.labels.projectDetails} <Icon name="arrow" size={15} />
-                  </button>
 
                   {p.href && (
                     <a
@@ -598,6 +515,16 @@ export function ProjectGrid({ projects }: { projects: Project[] }) {
                       rel="noopener noreferrer"
                     >
                       {linkLabel} <Icon name="external" size={14} />
+                    </a>
+                  )}
+                  {p.repo && (
+                    <a
+                      className="ext"
+                      href={p.repo}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                    >
+                      {p.repoLabel ?? ui.labels.viewSource} <Icon name="external" size={14} />
                     </a>
                   )}
                 </div>
@@ -654,22 +581,34 @@ export function ProjectGrid({ projects }: { projects: Project[] }) {
                 <h4>{ui.labels.projectHighlights}</h4>
                 <ul>
                   {selected.points.map((point) => (
-                    <li key={point}>{point}</li>
+                    <li key={point.lead}><strong>{point.lead}:</strong> {point.text}</li>
                   ))}
                 </ul>
               </div>
             )}
 
-            {selected.href && (
-              <a
-                className="btn p"
-                href={selected.href}
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                {getLinkLabel(selected)} <Icon name="external" size={16} />
-              </a>
-            )}
+            <div className="row">
+              {selected.href && (
+                <a
+                  className="btn p"
+                  href={selected.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  {getLinkLabel(selected)} <Icon name="external" size={16} />
+                </a>
+              )}
+              {selected.repo && (
+                <a
+                  className="btn"
+                  href={selected.repo}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  {selected.repoLabel ?? ui.labels.viewSource} <Icon name="external" size={16} />
+                </a>
+              )}
+            </div>
           </motion.div>
         </div>
       )}
@@ -679,6 +618,51 @@ export function ProjectGrid({ projects }: { projects: Project[] }) {
 
 
 
+export function CopyEmailButton({
+  email,
+  compact = false,
+}: {
+  email: string;
+  compact?: boolean;
+}) {
+  const [message, setMessage] = useState("");
+
+  async function copyEmail() {
+    try {
+      await navigator.clipboard.writeText(email);
+      setMessage(ui.form.emailCopied);
+    } catch {
+      setMessage(`${ui.form.copyFailed} ${email}.`);
+    }
+  }
+
+  const button = (
+    <button
+      className={compact ? "cc-copy" : "btn"}
+      type="button"
+      aria-label={message === ui.form.emailCopied ? ui.form.emailCopiedAria : ui.form.copyEmailAria}
+      onClick={copyEmail}
+    >
+      {compact ? (
+        message === ui.form.emailCopied ? ui.form.copiedShort : ui.form.copyShort
+      ) : (
+        <><Icon name="email" />{ui.form.copyEmail}</>
+      )}
+    </button>
+  );
+
+  if (compact) {
+    return <>{button}<span className="sr-only" role="status">{message}</span></>;
+  }
+
+  return (
+    <span className="copy-email-control">
+      {button}
+      <span className="ok copy-feedback" role="status">{message}</span>
+    </span>
+  );
+}
+
 export function ContactForm({ email }: { email: string }) {
   const [err, setErr] = useState<Record<string, string>>({});
   const [msg, setMsg] = useState("");
@@ -686,19 +670,30 @@ export function ContactForm({ email }: { email: string }) {
     e.preventDefault();
     const fd = new FormData(e.currentTarget);
     const n = String(fd.get("name") || "").trim(),
-      m = String(fd.get("email") || "").trim(),
-      t = String(fd.get("message") || "").trim();
+      senderEmail = String(fd.get("email") || "").trim(),
+      message = String(fd.get("message") || "").trim();
     const er: Record<string, string> = {};
+    setMsg("");
     if (n.length === 0) er.name = ui.form.nameRequired;
     else if (n.length < 2) er.name = ui.form.nameError;
-    if (m.length === 0) er.email = ui.form.emailRequired;
-    else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(m)) er.email = ui.form.emailError;
-    if (t.length === 0) er.message = ui.form.messageRequired;
-    else if (t.length < 10) er.message = ui.form.messageError;
+    if (senderEmail.length === 0) er.email = ui.form.emailRequired;
+    else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(senderEmail)) er.email = ui.form.emailError;
+    if (message.length === 0) er.message = ui.form.messageRequired;
+    else if (message.length < 10) er.message = ui.form.messageError;
     setErr(er);
     if (Object.keys(er).length) return;
-    window.location.href = `mailto:${email}?subject=${encodeURIComponent(ui.form.subject + " " + n)}&body=${encodeURIComponent(t + "\n\n" + m)}`;
-    setMsg(`${ui.form.openingEmail} ${email} directly.`);
+    const whatsappUrl = new URL(site.whatsapp);
+    whatsappUrl.searchParams.set(
+      "text",
+      `${ui.form.whatsappMessage}\n\n${ui.form.name}: ${n}\n${ui.form.email}: ${senderEmail}\n${ui.form.message}: ${message}\n\nContact by email: ${email}`,
+    );
+    const whatsappWindow = window.open(whatsappUrl.toString(), "_blank");
+    if (whatsappWindow) {
+      whatsappWindow.opener = null;
+      setMsg(ui.form.whatsappSent);
+    } else {
+      setMsg(ui.form.popupBlocked);
+    }
   }
   return (
     <form onSubmit={onSubmit} noValidate aria-label={ui.form.ariaLabel}>
@@ -721,29 +716,6 @@ export function ContactForm({ email }: { email: string }) {
         <button className="btn p" type="submit">
           <Icon name="send" size={16} />{ui.form.send}
         </button>
-        <a
-          className="btn whatsapp-link"
-          href={`${site.whatsapp}?text=${encodeURIComponent(ui.form.whatsappMessage)}`}
-          target="_blank"
-          rel="noopener noreferrer"
-          onClick={(event) => {
-            const form = event.currentTarget.closest("form");
-            if (!form) return;
-            const values = new FormData(form);
-            const details = [
-              String(values.get("name") || "").trim() &&
-                `${ui.form.name}: ${String(values.get("name")).trim()}`,
-              String(values.get("email") || "").trim() &&
-                `${ui.form.email}: ${String(values.get("email")).trim()}`,
-              String(values.get("message") || "").trim() &&
-                `${ui.form.message}: ${String(values.get("message")).trim()}`,
-            ].filter(Boolean);
-            const message = [ui.form.whatsappMessage, ...details].join("\n\n");
-            event.currentTarget.href = `${site.whatsapp}?text=${encodeURIComponent(message)}`;
-          }}
-        >
-          <Icon name="whatsapp" size={17} />{ui.form.whatsapp}
-        </a>
       </div>
       <p className="ok" role="status">
         {msg}
@@ -757,5 +729,247 @@ export function PrintButton() {
     <button className="btn p noprint" onClick={() => window.print()}>
       {ui.controls.print}
     </button>
+  );
+}
+
+
+export function HeroOrbit({
+  avatar,
+  stat,
+  label,
+  tags,
+}: {
+  avatar?: string;
+  stat?: string;
+  label: string;
+  tags: string[];
+}) {
+  const ring = (items: [string, string][], cls: string) => (
+    <div className={`orb-ring ${cls}`} aria-hidden="true">
+      {items.map(([name, slug], i) => (
+        <span className="orb-item" key={name} style={{ ["--i" as string]: i, ["--n" as string]: items.length }}>
+          <span className="orb-ico" title={name}>
+            <img
+              className={INV.has(slug) ? "inv" : undefined}
+              src={`${DEV}/${slug}/${slug}-original.svg`}
+              alt=""
+              loading="lazy"
+              onError={(e) => { e.currentTarget.style.visibility = "hidden"; }}
+            />
+          </span>
+        </span>
+      ))}
+    </div>
+  );
+
+  return (
+    <aside className="orbit" aria-label={label}>
+      <div className="orb-core">
+        {avatar ? <img src={avatar} alt="" /> : null}
+        {stat ? <b>{stat}</b> : null}
+      </div>
+      {ring(RING_IN, "in")}
+      {ring(RING_OUT, "out")}
+      {tags.map((tag, index) => (
+        <span key={tag} className={`orb-tag t${index}`}>{tag}</span>
+      ))}
+    </aside>
+  );
+}
+
+// src/components/client.tsx (append; make sure `useState` is imported from "react")
+const DEVICON = "https://cdn.jsdelivr.net/gh/devicons/devicon/icons";
+const ICONS: [RegExp, string][] = [
+  [/redux/i, "redux"], [/^react/i, "react"], [/next/i, "nextjs"], [/typescript/i, "typescript"],
+  [/javascript/i, "javascript"], [/tailwind/i, "tailwindcss"], [/material|mui/i, "materialui"],
+  [/framer/i, "framermotion"], [/html/i, "html5"], [/css/i, "css3"], [/vite/i, "vitejs"],
+  [/axios/i, "axios"], [/bootstrap/i, "bootstrap"], [/node/i, "nodejs"],
+  [/mongo/i, "mongodb"], [/azure/i, "azure"],
+  [/github/i, "github"], [/^git$/i, "git"], [/gitlab/i, "gitlab"],
+  [/cloudflare/i, "cloudflare"], [/figma/i, "figma"],
+];
+const INVERT = new Set(["nextjs", "github", "express"]);
+const iconFor = (label: string) => ICONS.find(([re]) => re.test(label))?.[1];
+const initials = (label: string) =>
+  label.replace(/[^A-Za-z0-9 ]/g, " ").split(/\s+/).filter(Boolean).slice(0, 2).map((w) => w[0]).join("").toUpperCase();
+
+function SkillVisual({ label, slug }: { label: string; slug?: string }) {
+  const [failed, setFailed] = useState(false);
+
+  if (!slug || failed) return <b>{initials(label)}</b>;
+
+  return (
+    <img
+      className={INVERT.has(slug) ? "inv" : undefined}
+      src={`${DEVICON}/${slug}/${slug}-original.svg`}
+      alt=""
+      loading="lazy"
+      onError={() => setFailed(true)}
+    />
+  );
+}
+
+export function SkillsBoard({ skills }: { skills: SkillCategory[] }) {
+  const [k, setK] = useState(0);
+  const cur = skills[k];
+  return (
+    <div className="skb">
+      <div className="skb-tabs" role="tablist" aria-label={ui.labels.skillsTablist}>
+        {skills.map((s, i) => (
+          <button
+            key={s.title}
+            role="tab"
+            id={`skb-tab-${i}`}
+            aria-selected={i === k}
+            aria-controls="skb-panel"
+            className="skb-tab"
+            onClick={() => setK(i)}
+          >
+            <i>{s.icon ?? initials(s.title)}</i>
+            <span>{s.title}</span>
+            <em>{String(s.items.length).padStart(2, "0")}</em>
+          </button>
+        ))}
+      </div>
+
+      <div className="skb-panel" id="skb-panel" role="tabpanel" aria-labelledby={`skb-tab-${k}`}>
+        <div className="skb-head">
+          <h3>{cur.title}</h3>
+          <span>{cur.items.length} {ui.labels.skillsCount}</span>
+        </div>
+        <ul className="skb-grid" key={k}>
+          {cur.items.map((item, i) => {
+            const slug = iconFor(item);
+            return (
+              <li className="sk-t" key={item} style={{ ["--d" as string]: `${i * 45}ms` }}>
+                <span className="sk-ic">
+                  <SkillVisual label={item} slug={slug} />
+                </span>
+                {item}
+              </li>
+            );
+          })}
+        </ul>
+      </div>
+
+      {/* full list for ATS / SEO / screen readers */}
+      <ul className="sr-only">
+        {skills.flatMap((s) => s.items).map((i) => <li key={i}>{i}</li>)}
+      </ul>
+    </div>
+  );
+}
+
+
+const mono = (s: string) => s.split(/\s+/).map((w) => w[0]).join("").slice(0, 2).toUpperCase();
+
+export function CertsAndEducation({
+  certs,
+  education,
+  educationLabel,
+  certificationsLabel,
+  credentialLabel,
+  credentialAriaLabel,
+}: {
+  certs: Certification[];
+  education: Education[];
+  educationLabel: string;
+  certificationsLabel: string;
+  credentialLabel: string;
+  credentialAriaLabel: string;
+}) {
+  return (
+    <div className="ce">
+      <div className="ce-edu">
+        <h3 className="ce-sub">{educationLabel}</h3>
+        <ol className="ce-tl">
+          {education.map((e) => (
+            <li key={e.t}>
+              <time>{e.when}</time>
+              <h4>{e.t}</h4>
+              <p>{e.d}</p>
+              {e.meta && <span className="ce-meta">{e.meta}</span>}
+            </li>
+          ))}
+        </ol>
+      </div>
+      <div className="ce-certs">
+        <h3 className="ce-sub">{certificationsLabel}</h3>
+        <div className="ce-grid">
+          {certs.map((c, i) => (
+            <article className="ce-card" key={c.t} style={{ ["--d" as string]: `${i * 70}ms` }}>
+              {c.image && (
+                <img
+                  className="ce-thumb"
+                  src={c.image}
+                  alt={`${c.t} certificate thumbnail`}
+                  loading="lazy"
+                />
+              )}
+              <div className="ce-body">
+                {c.kind && <span className="ce-kind">{c.kind}</span>}
+                <h4>{c.t}</h4>
+                <p>{c.d}</p>
+              </div>
+              {c.href && (
+                <a
+                  className="ce-link"
+                  href={c.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={credentialAriaLabel.replace("{name}", c.t)}
+                >
+                  {credentialLabel} <Icon name="external" size={14} />
+                </a>
+              )}
+            </article>
+          ))}
+        </div>
+      </div>
+    </div>
+  );
+}
+ 
+export function ContactIntro({
+  site,
+  eyebrow,
+  title,
+  text,
+}: {
+  site: SiteProfile;
+  eyebrow: string;
+  title: string;
+  text: string;
+}) {
+  return (
+    <div className="cc-left">
+      <span className="cc-status"><i />{ui.labels.contactStatus}</span>
+      <span className="eyebrow">{eyebrow}</span>
+      <h2 id="contact-heading">{title}</h2>
+      <p className="cc-text">{text}</p>
+
+      <div className="cc-mail">
+        <a href={`mailto:${site.email}`}>
+          <Icon name="email" />
+          {site.email}
+        </a>
+        <CopyEmailButton email={site.email} compact />
+      </div>
+
+      <div className="cc-soc">
+        <a href={site.linkedin} target="_blank" rel="noopener noreferrer" data-tip={ui.navigation.linkedin} aria-label={ui.navigation.linkedin}>
+          <Icon name="linkedin" />
+        </a>
+        <a href={site.github} target="_blank" rel="noopener noreferrer" data-tip={ui.navigation.github} aria-label={ui.navigation.github}>
+          <Icon name="github" />
+        </a>
+        <a href={site.whatsapp} target="_blank" rel="noopener noreferrer" data-tip={ui.navigation.whatsapp} aria-label={ui.navigation.whatsapp}>
+          <Icon name="whatsapp" />
+        </a>
+        <a href={`tel:${site.phoneCountryCode}${site.callPhone}`} data-tip={`${site.phoneCountryCode} ${site.callPhone}`} aria-label={ui.labels.callAria.replace("{phone}", `${site.phoneCountryCode} ${site.callPhone}`)}>
+          <Icon name="phone" />
+        </a>
+      </div>
+    </div>
   );
 }

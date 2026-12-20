@@ -1,17 +1,17 @@
 {
-  "title": "Software Developer",
-  "keywords": ["Frontend Developer", "Full-Stack Developer", "React", "Next.js", "TypeScript", "Node.js", "SQL", "MongoDB", "UX/UI", "AI engineering", "Mumbai"],
+  "title": "Frontend Developer",
+  "keywords": ["Frontend Developer", "Full-Stack Developer", "React", "Next.js", "TypeScript", "JavaScript", "Mumbai"],
   "locale": "en_IN",
-  "jobTitle": "Software Developer",
+  "jobTitle": "Frontend-Focused Full-Stack Developer",
   "region": "Maharashtra",
   "country": "IN",
   "organization": "Finacus Solutions Pvt. Ltd.",
   "alumni": "Vivekanand Education Society's Institute of Technology",
-  "knowsAbout": ["React", "Next.js", "TypeScript", "Node.js", "SQL", "MongoDB", "UX/UI design", "AI-assisted engineering"],
+  "knowsAbout": ["React", "Next.js", "TypeScript", "JavaScript", "Frontend development", "UI/UX design", "Fintech", "Core banking"],
   "themeColor": "#060a13",
   "resumeTitle": "Resume",
   "resumeDescriptionPrefix": "ATS-friendly resume of",
   "portfolioSuffix": "Portfolio",
-  "ogAlt": "Sadiq Shaikh: Software Developer | React.js & FinTech",
-  "ogPipeline": "Design · Frontend · Backend · SQL · AI · Deploy"
+  "ogAlt": "Sadiq Shaikh: Software Developer",
+  "ogPipeline": "Design · Develop · Deploy"
 }

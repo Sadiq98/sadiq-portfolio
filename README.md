@@ -1,19 +1,24 @@
-# Sadiq Shaikh — Software Developer Portfolio
+# Sadiq Shaikh — Frontend Developer Portfolio
 
-Personal developer portfolio and print-ready ATS resume showcasing 4+ years of experience building scalable web applications, core banking systems, and modern React/Next.js interfaces.
+Personal developer portfolio and print-ready ATS resume highlighting 4+ years of frontend-focused development experience, client websites, and enterprise banking UI work.
 
-🔗 **Live Site:** [sadiqshaikh-portfolio.vercel.app/](https://sadiqshaikh-portfolio.vercel.app/)  
-📄 **ATS Resume:** [sadiqshaikh-portfolio.vercel.app/](https://sadiqshaikh-portfolio.vercel.app/)
+🔗 **Live Site:** [sadiqshaikh-portfolio.vercel.app](https://sadiqshaikh-portfolio.vercel.app/)
+
+📄 **ATS Resume:** [sadiqshaikh-portfolio.vercel.app/resume](https://sadiqshaikh-portfolio.vercel.app/resume)
+
+✉️ **Email:** sadiqshaikh98ss@gmail.com
+
+📱 **WhatsApp:** +91 99672 86418 · **Call:** +91 96191 75032
 
 ## Highlights
-- **Interactive Portfolio (`/`):** Smooth Framer Motion animations, project showcases, experience timeline, and responsive design across all screen sizes.
+- **Portfolio (`/`):** Project showcases, experience timeline, and responsive design.
 - **Print-Ready ATS Resume (`/resume`):** Clean, single-column layout optimized for ATS parsers and direct `Print → Save as PDF` export.
-- **SEO & Accessibility:** Auto-generated `sitemap.xml`, `robots.txt`, dynamic Open Graph image, JSON-LD `Person` schema, dark/light theme toggle, and reduced-motion support.
+- **SEO & Accessibility:** Auto-generated `sitemap.xml`, `robots.txt`, Open Graph image, JSON-LD `Person` schema, dark/light theme toggle, and reduced-motion support.
 
 ## Tech Stack
 - **Framework & Language:** Next.js 15 (App Router), React 19, TypeScript
 - **Styling & Animation:** Custom CSS, Framer Motion
-- **Deployment:** Vercel / Cloudflare
+- **Portfolio hosting:** Vercel
 
 ## Local Development
 ```bash

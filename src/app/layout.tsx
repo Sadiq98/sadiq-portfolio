@@ -4,6 +4,7 @@ import { GeistMono } from "geist/font/mono";
 import { site } from "@/data/portfolio";
 import seo from "@/data/seo.json";
 import "./globals.css";
+import "./theme.css";
 
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
@@ -22,6 +23,8 @@ const jsonLd = {
   "@context": "https://schema.org",
   "@type": "Person",
   name: site.name, jobTitle: seo.jobTitle, url: site.url,
+  email: site.email,
+  telephone: `${site.phoneCountryCode}${site.callPhone}`,
   address: { "@type": "PostalAddress", addressLocality: "Mumbai", addressRegion: seo.region, addressCountry: seo.country },
   worksFor: { "@type": "Organization", name: seo.organization },
   alumniOf: seo.alumni,

@@ -2,7 +2,12 @@
   "name": "sadiq-portfolio",
   "version": "1.0.0",
   "private": true,
-  "scripts": { "dev": "next dev", "build": "next build", "start": "next start" },
+  "scripts": {
+    "dev": "next dev",
+    "prebuild": "node scripts/generate-resume-pdf.cjs",
+    "build": "next build",
+    "start": "next start"
+  },
   "dependencies": {
     "framer-motion": "^12.0.0",
     "geist": "^1.3.1",
