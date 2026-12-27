@@ -8,7 +8,7 @@ import "./theme.css";
 
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
-  title: { default: `${site.name} | ${seo.title}`, template: `%s | ${site.name}` },
+  title: { default: `${site.name} | ${site.title}`, template: `%s | ${site.name}` },
   description: site.description,
   keywords: seo.keywords,
   authors: [{ name: site.name, url: site.url }],
@@ -42,7 +42,7 @@ export const viewport: Viewport = { width: "device-width", initialScale: 1, them
 const jsonLd = {
   "@context": "https://schema.org",
   "@type": "Person",
-  name: site.name, jobTitle: seo.jobTitle, url: site.url,
+  name: site.name, jobTitle: site.title, url: site.url,
   email: site.email,
   telephone: `${site.phoneCountryCode}${site.callPhone}`,
   address: {

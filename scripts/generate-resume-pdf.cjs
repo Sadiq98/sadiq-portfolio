@@ -12,7 +12,7 @@ function requiredPublicEnv(name) {
 
 const site = {
   name: requiredPublicEnv("NEXT_PUBLIC_SITE_NAME"),
-  title: requiredPublicEnv("NEXT_PUBLIC_SITE_TITLE"),
+  title: ui.labels.heroRole,
   location: requiredPublicEnv("NEXT_PUBLIC_SITE_LOCATION"),
   email: requiredPublicEnv("NEXT_PUBLIC_EMAIL"),
   phoneCountryCode: requiredPublicEnv("NEXT_PUBLIC_PHONE_COUNTRY_CODE"),
@@ -20,10 +20,7 @@ const site = {
   callPhone: requiredPublicEnv("NEXT_PUBLIC_CALL_PHONE"),
   linkedin: requiredPublicEnv("NEXT_PUBLIC_LINKEDIN_URL"),
   github: requiredPublicEnv("NEXT_PUBLIC_GITHUB_URL"),
-  summary: [
-    requiredPublicEnv("NEXT_PUBLIC_PROFILE_SUMMARY_1"),
-    requiredPublicEnv("NEXT_PUBLIC_PROFILE_SUMMARY_2"),
-  ],
+  summary: ui.labels.heroSummary,
 };
 
 const lines = [];
@@ -72,6 +69,13 @@ for (const experience of portfolio.experience) {
   add("subheading", `${experience.role} | ${experience.co} | ${experience.when}`, 3);
   add("body", experience.where);
   for (const bullet of experience.bullets) add("body", `- ${bullet.lead}: ${bullet.text}`);
+}
+section(ui.resume.projects.toUpperCase());
+for (const project of portfolio.projects) {
+  add("subheading", `${project.title} | ${project.kind}`, 3);
+  add("body", project.desc);
+  for (const point of project.points) add("body", `- ${point.lead}: ${point.text}`);
+  add("body", `${ui.resume.technologies}: ${project.tags.join(", ")}`);
 }
 section(ui.resume.education.toUpperCase());
 for (const education of portfolio.education) {

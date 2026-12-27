@@ -11,7 +11,7 @@ export function ResumeIdentity({ site }: { site: SiteProfile }) {
   return (
     <>
       <h1>{site.name}</h1>
-      <p className="rt">{site.title} · {ui.resumeStack}</p>
+      <p className="rt">{site.title}</p>
       <p>
         {site.location} · {site.email} · {ui.resume.whatsapp}: {site.phoneCountryCode} {site.whatsappPhone} · {ui.resume.call}: {site.phoneCountryCode} {site.callPhone}
       </p>
@@ -80,7 +80,7 @@ export function ResumeSections({
         </p>
       ))}
 
-      <h3>{ui.resume.certifications}</h3>
+      <h2>{ui.resume.certifications}</h2>
       {certifications.map((item) => (
         <p key={item.t}>
           <strong>{item.t}</strong>, {item.d}

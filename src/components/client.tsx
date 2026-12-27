@@ -50,12 +50,15 @@ type IconName =
   | "handshake"
   | "layers"
   | "linkedin"
+  | "network"
   | "phone"
   | "release"
+  | "review"
   | "server"
   | "shield"
   | "send"
   | "sparkles"
+  | "split"
   | "sprint"
   | "users"
   | "whatsapp";
@@ -149,6 +152,42 @@ export function Icon({ name, size = 18 }: { name: IconName; size?: number }) {
     case "whatsapp":
       shape = <><path {...common} d="M20.2 11.7a8.2 8.2 0 0 1-12.1 7.2L3 20l1.2-4.8a8.2 8.2 0 1 1 16-3.5Z" /><path {...common} d="M8.2 7.8c.2-.5.5-.5.8-.5h.5c.2 0 .4.1.5.4l.7 1.7c.1.2.1.4-.1.6l-.6.7c-.2.2-.2.4-.1.6.5.9 1.2 1.6 2.1 2.1.2.1.4.1.6-.1l.7-.8c.2-.2.4-.2.6-.1l1.7.8c.3.1.4.3.4.5 0 .3-.2 1.2-.7 1.6-.5.5-1.1.7-1.8.6-1-.1-2.4-.7-3.8-1.9-1.1-1-1.9-2.3-2.1-3.3-.2-1 .2-1.8.6-2.3Z" /></>;
       break;
+      case "api":
+      shape = (
+        <>
+          <path {...common} d="M8 7 4 11l4 4" />
+          <path {...common} d="m16 7 4 4-4 4" />
+          <path {...common} d="M4 11h16" />
+        </>
+      );
+      break;
+    case "network":
+      shape = (
+        <>
+          <rect {...common} x="9" y="3" width="6" height="5" rx="1" />
+          <rect {...common} x="3" y="16" width="6" height="5" rx="1" />
+          <rect {...common} x="15" y="16" width="6" height="5" rx="1" />
+          <path {...common} d="M12 8v4m0 0H6v4m6-4h6v4" />
+        </>
+      );
+      break;
+    case "review":
+      shape = (
+        <>
+          <path {...common} d="M4 5h16a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H9l-5 4V6a1 1 0 0 1 1-1Z" />
+          <path {...common} d="m9 10 2 2 4-4" />
+        </>
+      );
+      break;
+    case "split":
+      shape = (
+        <>
+          <rect {...common} x="3" y="4" width="7" height="16" rx="1.5" />
+          <rect {...common} x="14" y="4" width="7" height="7" rx="1.5" />
+          <rect {...common} x="14" y="13" width="7" height="7" rx="1.5" />
+        </>
+      );
+      break;
   }
 
   return (
@@ -175,6 +214,7 @@ export function spotMove(e: MouseEvent<HTMLElement>) {
   e.currentTarget.style.setProperty("--my", e.clientY - r.top + "px");
 }
 
+
 const SKILL_BRANDS: Record<string, { src: string; invertOnDark?: boolean }> = {
   React: { src: `${DEV}/react/react-original.svg` },
   TypeScript: { src: `${DEV}/typescript/typescript-original.svg` },
@@ -185,14 +225,17 @@ const SKILL_BRANDS: Record<string, { src: string; invertOnDark?: boolean }> = {
   Vite: { src: `${DEV}/vitejs/vitejs-original.svg` },
   "Figma / UI/UX": { src: `${DEV}/figma/figma-original.svg` },
   "Node.js": { src: `${DEV}/nodejs/nodejs-original.svg` },
+  "Express.js": { src: `${DEV}/express/express-original.svg`, invertOnDark: true },
   MongoDB: { src: `${DEV}/mongodb/mongodb-original.svg` },
   "Azure DevOps": { src: `${DEV}/azuredevops/azuredevops-original.svg` },
-  Jest: { src: `${DEV}/jest/jest-plain.svg` },
-  "Playwright (E2E)": { src: `${DEV}/playwright/playwright-original.svg` },
+  "Unit Testing (Jest)": { src: `${DEV}/jest/jest-plain.svg` },
+  Playwright: { src: `${DEV}/playwright/playwright-original.svg` },
   JWT: { src: "https://cdn.simpleicons.org/jsonwebtokens/000000", invertOnDark: true },
-  "GitHub Copilot": { src: "https://cdn.simpleicons.org/githubcopilot/000000", invertOnDark: true },
-  Claude: { src: "https://cdn.simpleicons.org/claude/D97757" },
+  Copilot: { src: "https://cdn.simpleicons.org/githubcopilot/000000", invertOnDark: true },
+  Claude: { src: "https://cdn.simpleicons.org/claude/D97757"},
+  "Sypha AI": { src: "https://sypha.ai/images/sypha-outline.svg", invertOnDark: true},
 };
+
 const SKILL_ICON_FALLBACKS: Record<string, IconName> = {
   React: "code",
   TypeScript: "code",
@@ -204,25 +247,29 @@ const SKILL_ICON_FALLBACKS: Record<string, IconName> = {
   "XAML-to-React": "code",
   "Design Systems": "layers",
   "Core Web Vitals": "activity",
+  "Performance Optimization": "activity",
+"Code Splitting / Lazy Loading": "split",
   "Accessibility (WCAG)": "accessibility",
   "Figma / UI/UX": "design",
   "Node.js": "server",
-  "REST APIs": "api",
+"REST APIs": "api",
   MongoDB: "database",
   SQL: "database",
   JWT: "shield",
   "Azure DevOps": "external",
   "CI/CD": "external",
   "Git / GitHub": "github",
-  Jest: "release",
-  "Playwright (E2E)": "shield",
+  "Unit Testing (Jest)": "release",
+  "Express.js": "server",
+  Playwright: "shield",
+  "User Acceptance Testing (UAT)": "release",
   "UAT & Release Support": "release",
   "Sypha AI": "ai",
-  "GitHub Copilot": "ai",
+  Copilot: "ai",
   Claude: "ai",
-  "Mentoring & Code Reviews": "users",
+"Mentoring & Code Reviews": "review",
   "Stakeholder Alignment": "handshake",
-  "Cross-Functional Delivery": "users",
+"Cross-Functional Delivery": "network",
   "Agile / Sprint Ownership": "sprint",
 };
 
@@ -372,10 +419,7 @@ export function Header({
             height={44}
             priority
           />
-          <span className="brand-copy">
-            <strong>{site.name}</strong>
-            <small>{ui.navigation.brandSubline}</small>
-          </span>
+          <span className="brand-name">{site.name}</span>
         </Link>
         <nav className="links" aria-label={ui.navigation.primaryNavigation}>
           {links.map((l) => (

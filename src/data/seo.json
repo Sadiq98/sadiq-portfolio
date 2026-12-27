@@ -1,8 +1,6 @@
 {
-  "title": "Software Engineer",
-  "keywords": ["Software Engineer","Frontend Developer","Full-Stack Developer","Fintech","React", "Next.js", "TypeScript", "JavaScript", "Mumbai"],
+  "keywords": ["Frontend Developer", "Full-Stack Developer", "FinTech", "React", "Next.js", "TypeScript", "JavaScript", "Mumbai"],
   "locale": "en_IN",
-  "jobTitle": "Software Engineer",
   "region": "Maharashtra",
   "country": "IN",
   "organization": "Finacus Solutions Pvt. Ltd.",
@@ -12,6 +10,6 @@
   "resumeTitle": "Resume",
   "resumeDescriptionPrefix": "ATS-friendly resume of",
   "portfolioSuffix": "Portfolio",
-  "ogAlt": "Sadiq Shaikh: Software Engineer | Frontend Developer | Full-Stack Developer | Fintech | React | Next.js | TypeScript | JavaScript | Mumbai",
+  "ogAlt": "Sadiq Shaikh: Frontend-Focused Full-Stack Developer | React | Next.js | TypeScript | FinTech | Mumbai",
   "ogPipeline": "Design · Develop · Deploy"
 }

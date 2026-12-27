@@ -57,7 +57,7 @@ h2 { font-size: clamp(1.9rem, 4vw, 2.9rem); letter-spacing: -0.045em; }
 .btn.p:hover { background: color-mix(in srgb, var(--a) 88%, #fff); }
 
 /* Hero */
-.hero { padding-top: clamp(64px, 9vw, 112px); }
+.hero { padding-top: clamp(40px, 5vw, 64px); }
 .hero h1 { font-size: clamp(3.4rem, 8.4vw, 6.6rem); line-height: 0.92; letter-spacing: -0.07em; font-weight: 700; }
 .hero .role { color: var(--a); font-weight: 600; font-size: clamp(1.05rem, 1.8vw, 1.3rem); }
 .hero .lead { max-width: 34rem; font-size: 1.12rem; color: var(--muted); }

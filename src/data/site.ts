@@ -1,3 +1,5 @@
+import ui from "./ui.json";
+
 function requiredPublicEnv(name: string, value: string | undefined): string {
   const normalized = value?.trim();
   if (!normalized) {
@@ -12,7 +14,7 @@ export const site = {
   initials: requiredPublicEnv("NEXT_PUBLIC_SITE_INITIALS", process.env.NEXT_PUBLIC_SITE_INITIALS),
   avatar: requiredPublicEnv("NEXT_PUBLIC_SITE_AVATAR", process.env.NEXT_PUBLIC_SITE_AVATAR),
   avatar1: requiredPublicEnv("NEXT_PUBLIC_SITE_AVATAR1", process.env.NEXT_PUBLIC_SITE_AVATAR1),
-  title: requiredPublicEnv("NEXT_PUBLIC_SITE_TITLE", process.env.NEXT_PUBLIC_SITE_TITLE),
+  title: ui.labels.heroRole,
   location: requiredPublicEnv("NEXT_PUBLIC_SITE_LOCATION", process.env.NEXT_PUBLIC_SITE_LOCATION),
   phoneCountryCode: requiredPublicEnv(
     "NEXT_PUBLIC_PHONE_COUNTRY_CODE",
@@ -37,20 +39,8 @@ export const site = {
     "NEXT_PUBLIC_PHOENIX_LIVE_URL",
     process.env.NEXT_PUBLIC_PHOENIX_LIVE_URL,
   ),
-  description: requiredPublicEnv(
-    "NEXT_PUBLIC_SITE_DESCRIPTION",
-    process.env.NEXT_PUBLIC_SITE_DESCRIPTION,
-  ),
-  summary: [
-    requiredPublicEnv(
-      "NEXT_PUBLIC_PROFILE_SUMMARY_1",
-      process.env.NEXT_PUBLIC_PROFILE_SUMMARY_1,
-    ),
-    requiredPublicEnv(
-      "NEXT_PUBLIC_PROFILE_SUMMARY_2",
-      process.env.NEXT_PUBLIC_PROFILE_SUMMARY_2,
-    ),
-  ],
+  description: ui.labels.siteDescription,
+  summary: ui.labels.heroSummary,
 };
 
 export type SiteProfile = typeof site;

@@ -25,7 +25,6 @@
     "viewResume": "View resume",
     "linkedin": "LinkedIn",
     "github": "GitHub",
-    "brandSubline": "Software Engineer",
     "menu": "Menu",
     "closeMenu": "Close menu",
     "toggleTheme": "Toggle dark or light theme",
@@ -55,8 +54,13 @@
     ]
   },
   "labels": {
-    "availability": "Open to frontend and full-stack roles · Mumbai, hybrid, or remote",
-    "heroRole": "Software Engineer",
+    "availability": "Open to Frontend & Full-Stack roles",
+    "heroRole": "Frontend-Focused Full-Stack Developer",
+    "siteDescription": "Frontend-focused developer building accessible React and TypeScript experiences for enterprise FinTech, with working knowledge of Node.js, Express.js, MongoDB, and SQL.",
+    "heroSummary": [
+      "Frontend-Focused Software Developer with 4+ years of experience building React and TypeScript interfaces for enterprise FinTech, backed by working knowledge of Node.js, Express.js, MongoDB, and SQL.",
+      "Currently engineering FinCORE core banking modules across 20+ banks at Finacus Solutions—migrating legacy XAML screens to modern React for onboarding, KYC, loans, and RBAC. Previously drove +35% traffic and +25% retention across client web platforms. Holds an MCA (VESIT) and a UX Design Apprenticeship (Growth School)."
+    ],
     "viewFeatured": "Featured Work",
     "resumePreview": "View Resume",
     "heroTags": [
@@ -75,13 +79,13 @@
     "copyrightSymbol": "©",
     "certificateImageAlt": "{name} certificate thumbnail",
     "educationEyebrow": "Foundation",
-    "educationTitle": "Education & apprenticeship",
+    "educationTitle": "Education & certifications",
     "educationColumn": "Education",
-    "certificationsColumn": "Apprenticeship",
+    "certificationsColumn": "Certifications",
     "contactEyebrow": "Get in touch",
     "contactTitle": "Let’s talk about thoughtful frontend and full-stack work.",
-    "contactDescription": "Software Engineer · Open to roles in Mumbai, hybrid, or remote.",
-    "footerRole": "Software Engineer",
+    "contactDescription": "Frontend-Focused Full-Stack Developer ·  FinTech.",
+    "footerRole": "Frontend-Focused Full-Stack Developer",
     "footerLocation": "Mumbai, India",
     "projectDetails": "Project details",
     "projectHighlights": "Key highlights",
@@ -151,11 +155,13 @@
     "back": "← Portfolio",
     "whatsapp": "WhatsApp",
     "call": "Call",
-    "summary": "Professional Summary",
-    "skills": "Technical Skills",
-    "experience": "Professional Experience",
+    "summary": "Summary",
+    "skills": "Skills",
+    "experience": "Experience",
+    "projects": "Projects",
+    "technologies": "Technologies",
     "education": "Education",
-    "certifications": "Apprenticeship"
+    "certifications": "Certifications"
   },
   "notFound": {
     "code": "404",
