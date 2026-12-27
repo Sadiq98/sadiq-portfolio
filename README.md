@@ -1,14 +1,6 @@
-# Sadiq Shaikh — Frontend Developer Portfolio
+# Developer Portfolio
 
-Personal developer portfolio and print-ready ATS resume highlighting 4+ years of frontend-focused development experience, client websites, and enterprise banking UI work.
-
-🔗 **Live Site:** [sadiqshaikh-portfolio.vercel.app](https://sadiqshaikh-portfolio.vercel.app/)
-
-📄 **ATS Resume:** [sadiqshaikh-portfolio.vercel.app/resume](https://sadiqshaikh-portfolio.vercel.app/resume)
-
-✉️ **Email:** sadiqshaikh98ss@gmail.com
-
-📱 **WhatsApp:** +91 99672 86418 · **Call:** +91 96191 75032
+A developer portfolio and print-ready ATS resume highlighting frontend engineering, client websites, and enterprise banking UI work.
 
 ## Highlights
 - **Portfolio (`/`):** Project showcases, experience timeline, and responsive design.
@@ -24,3 +16,9 @@ Personal developer portfolio and print-ready ATS resume highlighting 4+ years of
 ```bash
 npm install
 npm run dev
+```
+
+## Profile Configuration
+Copy `.env.example` to `.env.local` and fill in the profile values. Configure the same `NEXT_PUBLIC_*` variables in the deployment environment before building.
+
+These values are included in the public site bundle because the portfolio displays them; environment variables keep them out of source files but do not make them secret.

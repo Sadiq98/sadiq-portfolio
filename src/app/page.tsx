@@ -29,7 +29,7 @@ export default function Home() {
     <Shell>
       <Header links={links} />
       <main id="top">
-        <section className="about" id="about">
+        <section className="hero" id="about">
           <div className="orb o1" />
           <div className="orb o2" />
           <div className="wrap hgrid">
@@ -90,7 +90,7 @@ export default function Home() {
                 <p className="sub">{ui.labels.expertiseSub}</p>
               </div>
             </Reveal>
-         <SkillsBoard skills={skills} />
+            <SkillsBoard skills={skills} />
           </div>
         </section>
 
@@ -146,7 +146,6 @@ export default function Home() {
           </div>
         </section>
 
-        
         <section id="projects">
           <div className="wrap">
             <Reveal>
@@ -202,7 +201,7 @@ export default function Home() {
       <footer>
         <div className="wrap fw">
           <span>
-            © {new Date().getFullYear()} {site.name} · {ui.labels.footerRole} ·{" "}
+            {ui.labels.copyrightSymbol} {new Date().getFullYear()} {site.name} · {ui.labels.footerRole} ·{" "}
             {ui.labels.footerLocation}
           </span>
           <span className="footer-social">

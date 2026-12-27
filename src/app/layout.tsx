@@ -13,8 +13,28 @@ export const metadata: Metadata = {
   keywords: seo.keywords,
   authors: [{ name: site.name, url: site.url }],
   alternates: { canonical: "/" },
-  openGraph: { type: "website", url: site.url, siteName: `${site.name} ${seo.portfolioSuffix}`, title: `${site.name} | ${site.title}`, description: site.description, locale: seo.locale },
-  twitter: { card: "summary_large_image", title: `${site.name} | ${site.title}`, description: site.description },
+  openGraph: {
+    type: "website",
+    url: site.url,
+    siteName: `${site.name} ${seo.portfolioSuffix}`,
+    title: `${site.name} | ${site.title}`,
+    description: site.description,
+    locale: seo.locale,
+    images: [
+      {
+        url: "/opengraph-image",
+        width: 1200,
+        height: 630,
+        alt: seo.ogAlt,
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: `${site.name} | ${site.title}`,
+    description: site.description,
+    images: ["/opengraph-image"],
+  },
   robots: { index: true, follow: true },
 };
 export const viewport: Viewport = { width: "device-width", initialScale: 1, themeColor: seo.themeColor };
@@ -25,7 +45,12 @@ const jsonLd = {
   name: site.name, jobTitle: seo.jobTitle, url: site.url,
   email: site.email,
   telephone: `${site.phoneCountryCode}${site.callPhone}`,
-  address: { "@type": "PostalAddress", addressLocality: "Mumbai", addressRegion: seo.region, addressCountry: seo.country },
+  address: {
+    "@type": "PostalAddress",
+    addressLocality: site.location.split(",")[0].trim(),
+    addressRegion: seo.region,
+    addressCountry: seo.country,
+  },
   worksFor: { "@type": "Organization", name: seo.organization },
   alumniOf: seo.alumni,
   knowsAbout: seo.knowsAbout,
@@ -35,7 +60,7 @@ const themeInit = `try{var t=localStorage.getItem("theme");if(!t)t=matchMedia("(
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" data-theme="dark" suppressHydrationWarning className={`${GeistSans.variable} ${GeistMono.variable}`}>
+    <html lang={seo.locale.split("_")[0]} data-theme="dark" suppressHydrationWarning className={`${GeistSans.variable} ${GeistMono.variable}`}>
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeInit }} />
         <noscript><style>{`[style*="opacity: 0"]{opacity:1!important;transform:none!important}`}</style></noscript>

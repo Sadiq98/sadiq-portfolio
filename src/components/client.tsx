@@ -18,6 +18,7 @@ import Image from "next/image";
 import Link from "next/link";
 import type { Certification, Education, Project, SiteProfile, SkillCategory } from "@/data/portfolio";
 import { ResumeIdentity, ResumeSections } from "@/components/resume-sections";
+import { useDialog } from "@/components/use-dialog";
 import {
   site,
   resumeSkills,
@@ -26,25 +27,37 @@ import {
   certifications,
 } from "@/data/portfolio";
 import ui from "@/data/ui.json";
-import siteJson from "@/data/site.json";
 
 const DEV = "https://cdn.jsdelivr.net/gh/devicons/devicon/icons";
 const INV = new Set(["nextjs", "github"]);
-const RING_IN: [string, string][] = [["React","react"],["TypeScript","typescript"],["Redux","redux"],["Next.js","nextjs"]];
-const RING_OUT: [string, string][] = [["Azure","azure"],["Figma","figma"],["Node.js","nodejs"],["MongoDB","mongodb"],["GitLab","gitlab"]];
+const RING_IN = ui.heroOrbit.inner.map(([name, slug]) => [name, slug] as const);
+const RING_OUT = ui.heroOrbit.outer.map(([name, slug]) => [name, slug] as const);
 type IconName =
+  | "activity"
+  | "ai"
   | "arrow"
+  | "accessibility"
+  | "api"
   | "certificate"
   | "chart"
   | "code"
+  | "database"
   | "design"
   | "email"
   | "external"
   | "github"
   | "graduation"
+  | "handshake"
+  | "layers"
   | "linkedin"
   | "phone"
+  | "release"
+  | "server"
+  | "shield"
   | "send"
+  | "sparkles"
+  | "sprint"
+  | "users"
   | "whatsapp";
 
 export function Icon({ name, size = 18 }: { name: IconName; size?: number }) {
@@ -58,8 +71,20 @@ export function Icon({ name, size = 18 }: { name: IconName; size?: number }) {
   let shape: ReactNode;
 
   switch (name) {
+    case "activity":
+      shape = <path {...common} d="M3 12h4l3-7 4 14 3-7h4" />;
+      break;
+    case "ai":
+      shape = <><circle {...common} cx="12" cy="12" r="3" /><path {...common} d="M12 9V4m0 16v-5M9 12H4m16 0h-5" /><circle {...common} cx="12" cy="3" r="1.5" /><circle {...common} cx="12" cy="21" r="1.5" /><circle {...common} cx="3" cy="12" r="1.5" /><circle {...common} cx="21" cy="12" r="1.5" /></>;
+      break;
     case "arrow":
       shape = <path {...common} d="M5 12h14m-6-6 6 6-6 6" />;
+      break;
+    case "accessibility":
+      shape = <><circle {...common} cx="12" cy="5" r="2" /><path {...common} d="M4 9h16m-8 0v5m0 0-4 6m4-6 4 6m-8-9 2 4m6-4-2 4" /></>;
+      break;
+    case "api":
+      shape = <><circle {...common} cx="5" cy="6" r="2" /><circle {...common} cx="19" cy="6" r="2" /><circle {...common} cx="12" cy="18" r="2" /><path {...common} d="m7 7 4 9m6-9-4 9m-6-10h10" /></>;
       break;
     case "certificate":
       shape = <><circle {...common} cx="12" cy="8" r="5" /><path {...common} d="m8.5 12-1 9 4.5-2.5 4.5 2.5-1-9" /><path {...common} d="m10 8 1.4 1.4L14.5 6" /></>;
@@ -69,6 +94,9 @@ export function Icon({ name, size = 18 }: { name: IconName; size?: number }) {
       break;
     case "code":
       shape = <><path {...common} d="m8 7-5 5 5 5m8-10 5 5-5 5m-2-12-4 14" /></>;
+      break;
+    case "database":
+      shape = <><ellipse {...common} cx="12" cy="5" rx="8" ry="3" /><path {...common} d="M4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3" /></>;
       break;
     case "design":
       shape = <><path {...common} d="m4 20 4.5-1 10-10a2.1 2.1 0 0 0-3-3l-10 10L4 20Z" /><path {...common} d="m14 7 3 3" /></>;
@@ -85,14 +113,38 @@ export function Icon({ name, size = 18 }: { name: IconName; size?: number }) {
     case "graduation":
       shape = <><path {...common} d="m2.5 9 9.5-5 9.5 5-9.5 5-9.5-5Z" /><path {...common} d="M6.5 11.2v5.1c3.1 2.4 7.9 2.4 11 0v-5.1M21.5 9v6" /></>;
       break;
+    case "handshake":
+      shape = <><path {...common} d="m3 9 4-4 4 1 2-1 4 1 4 4-3 3-3-2-3 3-3-2-3 2-3-3Z" /><path {...common} d="m8 11 4 4 2-2 2 2 3-3M7 5l-2-2M17 5l2-2" /></>;
+      break;
+    case "layers":
+      shape = <><path {...common} d="m12 3 9 5-9 5-9-5 9-5Z" /><path {...common} d="m3 12 9 5 9-5M3 16l9 5 9-5" /></>;
+      break;
     case "linkedin":
       shape = <path fill="currentColor" d="M5.2 3.4a2.1 2.1 0 1 1 0 4.2 2.1 2.1 0 0 1 0-4.2ZM3.4 9h3.7v11.6H3.4V9Zm5.9 0h3.5v1.6h.1c.5-.9 1.7-1.9 3.5-1.9 3.8 0 4.5 2.5 4.5 5.7v6.2h-3.7v-5.5c0-1.3 0-3-1.9-3s-2.2 1.4-2.2 2.9v5.6H9.3V9Z" />;
       break;
     case "phone":
       shape = <path {...common} d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2Z" />;
       break;
+    case "release":
+      shape = <><rect {...common} x="5" y="4" width="14" height="17" rx="2" /><path {...common} d="M9 4.5V3h6v1.5m-6 8 2 2 4-4" /></>;
+      break;
+    case "server":
+      shape = <><rect {...common} x="3" y="4" width="18" height="7" rx="2" /><rect {...common} x="3" y="13" width="18" height="7" rx="2" /><path {...common} d="M7 7.5h.01M7 16.5h.01M11 7.5h6M11 16.5h6" /></>;
+      break;
+    case "shield":
+      shape = <><path {...common} d="M12 3 20 6v5c0 5-3.4 8.3-8 10-4.6-1.7-8-5-8-10V6l8-3Z" /><path {...common} d="m9 12 2 2 4-4" /></>;
+      break;
     case "send":
       shape = <><path {...common} d="m22 2-7 20-4-9-9-4 20-7Z" /><path {...common} d="M22 2 11 13" /></>;
+      break;
+    case "sparkles":
+      shape = <><path {...common} d="m12 3 1.5 5.5L19 10l-5.5 1.5L12 17l-1.5-5.5L5 10l5.5-1.5L12 3Z" /><path {...common} d="m19 14 .8 2.2L22 17l-2.2.8L19 20l-.8-2.2L16 17l2.2-.8L19 14ZM5 3l.6 1.4L7 5l-1.4.6L5 7l-.6-1.4L3 5l1.4-.6L5 3Z" /></>;
+      break;
+    case "sprint":
+      shape = <><path {...common} d="M5 21V4m0 1h12l-2 3 2 3H5" /><path {...common} d="M10 16h8m-3-3 3 3-3 3" /></>;
+      break;
+    case "users":
+      shape = <><path {...common} d="M16 20v-1.5a4 4 0 0 0-4-4H7a4 4 0 0 0-4 4V20" /><circle {...common} cx="9.5" cy="7" r="4" /><path {...common} d="M20 20v-1.5a4 4 0 0 0-3-3.9M16 3.2a4 4 0 0 1 0 7.6" /></>;
       break;
     case "whatsapp":
       shape = <><path {...common} d="M20.2 11.7a8.2 8.2 0 0 1-12.1 7.2L3 20l1.2-4.8a8.2 8.2 0 1 1 16-3.5Z" /><path {...common} d="M8.2 7.8c.2-.5.5-.5.8-.5h.5c.2 0 .4.1.5.4l.7 1.7c.1.2.1.4-.1.6l-.6.7c-.2.2-.2.4-.1.6.5.9 1.2 1.6 2.1 2.1.2.1.4.1.6-.1l.7-.8c.2-.2.4-.2.6-.1l1.7.8c.3.1.4.3.4.5 0 .3-.2 1.2-.7 1.6-.5.5-1.1.7-1.8.6-1-.1-2.4-.7-3.8-1.9-1.1-1-1.9-2.3-2.1-3.3-.2-1 .2-1.8.6-2.3Z" /></>;
@@ -123,23 +175,74 @@ export function spotMove(e: MouseEvent<HTMLElement>) {
   e.currentTarget.style.setProperty("--my", e.clientY - r.top + "px");
 }
 
-function trapDialogFocus(event: KeyboardEvent, dialog: HTMLElement) {
-  if (event.key !== "Tab") return;
-  const items = dialog.querySelectorAll<HTMLElement>(
-    'a[href], button:not([disabled]), input:not([disabled]), textarea:not([disabled]), select:not([disabled]), [tabindex]:not([tabindex="-1"])',
+const SKILL_BRANDS: Record<string, { src: string; invertOnDark?: boolean }> = {
+  React: { src: `${DEV}/react/react-original.svg` },
+  TypeScript: { src: `${DEV}/typescript/typescript-original.svg` },
+  "Next.js": { src: `${DEV}/nextjs/nextjs-original.svg`, invertOnDark: true },
+  Redux: { src: `${DEV}/redux/redux-original.svg` },
+  MUI: { src: `${DEV}/materialui/materialui-original.svg` },
+  "Tailwind CSS": { src: `${DEV}/tailwindcss/tailwindcss-original.svg` },
+  Vite: { src: `${DEV}/vitejs/vitejs-original.svg` },
+  "Figma / UI/UX": { src: `${DEV}/figma/figma-original.svg` },
+  "Node.js": { src: `${DEV}/nodejs/nodejs-original.svg` },
+  MongoDB: { src: `${DEV}/mongodb/mongodb-original.svg` },
+  "Azure DevOps": { src: `${DEV}/azuredevops/azuredevops-original.svg` },
+  Jest: { src: `${DEV}/jest/jest-plain.svg` },
+  "Playwright (E2E)": { src: `${DEV}/playwright/playwright-original.svg` },
+  JWT: { src: "https://cdn.simpleicons.org/jsonwebtokens/000000", invertOnDark: true },
+  "GitHub Copilot": { src: "https://cdn.simpleicons.org/githubcopilot/000000", invertOnDark: true },
+  Claude: { src: "https://cdn.simpleicons.org/claude/D97757" },
+};
+const SKILL_ICON_FALLBACKS: Record<string, IconName> = {
+  React: "code",
+  TypeScript: "code",
+  "Next.js": "code",
+  Redux: "layers",
+  MUI: "design",
+  "Tailwind CSS": "layers",
+  Vite: "external",
+  "XAML-to-React": "code",
+  "Design Systems": "layers",
+  "Core Web Vitals": "activity",
+  "Accessibility (WCAG)": "accessibility",
+  "Figma / UI/UX": "design",
+  "Node.js": "server",
+  "REST APIs": "api",
+  MongoDB: "database",
+  SQL: "database",
+  JWT: "shield",
+  "Azure DevOps": "external",
+  "CI/CD": "external",
+  "Git / GitHub": "github",
+  Jest: "release",
+  "Playwright (E2E)": "shield",
+  "UAT & Release Support": "release",
+  "Sypha AI": "ai",
+  "GitHub Copilot": "ai",
+  Claude: "ai",
+  "Mentoring & Code Reviews": "users",
+  "Stakeholder Alignment": "handshake",
+  "Cross-Functional Delivery": "users",
+  "Agile / Sprint Ownership": "sprint",
+};
+
+function SkillVisual({ name }: { name: string }) {
+  const [failed, setFailed] = useState(false);
+  const brand = SKILL_BRANDS[name];
+  if (!brand || failed) {
+    return <Icon name={SKILL_ICON_FALLBACKS[name] ?? "code"} size={21} />;
+  }
+
+  return (
+    <img
+      className={brand.invertOnDark ? "inv" : undefined}
+      src={brand.src}
+      alt=""
+      aria-hidden="true"
+      loading="lazy"
+      onError={() => setFailed(true)}
+    />
   );
-  if (!items.length) {
-    event.preventDefault();
-    dialog.focus();
-    return;
-  }
-  if (event.shiftKey && document.activeElement === items[0]) {
-    event.preventDefault();
-    items[items.length - 1].focus();
-  } else if (!event.shiftKey && document.activeElement === items[items.length - 1]) {
-    event.preventDefault();
-    items[0].focus();
-  }
 }
 
 export function Reveal({
@@ -174,29 +277,7 @@ export function ResumeDrawer({
   const [open, setOpen] = useState(false);
   const triggerRef = useRef<HTMLButtonElement>(null);
   const dialogRef = useRef<HTMLElement>(null);
-  useEffect(() => {
-    if (!open) return;
-    const previousOverflow = document.body.style.overflow;
-    const trigger = triggerRef.current;
-    const dialog = dialogRef.current;
-    const previousFocus =
-      document.activeElement instanceof HTMLElement ? document.activeElement : null;
-    dialog?.focus();
-    const close = (event: KeyboardEvent) => {
-      if (event.key === "Escape") {
-        setOpen(false);
-        return;
-      }
-      if (dialog) trapDialogFocus(event, dialog);
-    };
-    document.body.style.overflow = "hidden";
-    window.addEventListener("keydown", close);
-    return () => {
-      document.body.style.overflow = previousOverflow;
-      window.removeEventListener("keydown", close);
-      (trigger ?? previousFocus)?.focus();
-    };
-  }, [open]);
+  useDialog(open, dialogRef, triggerRef, () => setOpen(false));
 
   return (
     <>
@@ -237,7 +318,7 @@ export function ResumeDrawer({
                   onClick={() => setOpen(false)}
                   aria-label={ui.navigation.closeResume}
                 >
-                  ×
+                  {ui.navigation.closeSymbol}
                 </button>
               </div>
             </div>
@@ -281,18 +362,18 @@ export function Header({
         <Link
           className="brand"
           href="/"
-          aria-label={`${siteJson.name}, ${ui.navigation.homeSuffix}`}
+          aria-label={`${site.name}, ${ui.navigation.homeSuffix}`}
         >
           <Image
             className="brand-avatar"
-            src={siteJson.avatar}
+            src={site.avatar}
             alt=""
             width={44}
             height={44}
             priority
           />
           <span className="brand-copy">
-            <strong>{siteJson.name}</strong>
+            <strong>{site.name}</strong>
             <small>{ui.navigation.brandSubline}</small>
           </span>
         </Link>
@@ -334,7 +415,7 @@ export function Header({
             aria-label={open ? ui.navigation.closeMenu : ui.navigation.menu}
             aria-controls="mobile-navigation"
           >
-            {open ? "✕" : "☰"}
+            {open ? ui.navigation.menuCloseSymbol : ui.navigation.menuOpenSymbol}
           </button>
         </div>
       </div>
@@ -351,7 +432,7 @@ export function Header({
   );
 }
 
-const filters = ui.filters as unknown as readonly (readonly [string, string])[];
+const filters = ui.filters.map(([key, label]) => [key, label] as const);
 export function ProjectGrid({ projects }: { projects: Project[] }) {
   const [f, setF] = useState<string>("all");
   const [selected, setSelected] = useState<Project | null>(null);
@@ -362,32 +443,9 @@ export function ProjectGrid({ projects }: { projects: Project[] }) {
     (p) => f === "all" || p.cat?.toLowerCase() === f.toLowerCase()
   );
 
-  useEffect(() => {
-    if (!selected) return;
-    const previousOverflow = document.body.style.overflow;
-    const dialog = projectDialogRef.current;
-    const previousFocus =
-      document.activeElement instanceof HTMLElement ? document.activeElement : null;
-
-    dialog?.querySelector<HTMLElement>("button")?.focus();
-
-    const close = (event: KeyboardEvent) => {
-      if (event.key === "Escape") {
-        setSelected(null);
-        return;
-      }
-      if (dialog) trapDialogFocus(event, dialog);
-    };
-
-    document.body.style.overflow = "hidden";
-    window.addEventListener("keydown", close);
-
-    return () => {
-      document.body.style.overflow = previousOverflow;
-      window.removeEventListener("keydown", close);
-      (projectTriggerRef.current ?? previousFocus)?.focus();
-    };
-  }, [selected]);
+  useDialog(selected !== null, projectDialogRef, projectTriggerRef, () =>
+    setSelected(null),
+  );
 
   const toSlug = (val?: string, fallback = "default") =>
     val?.trim().toLowerCase().replace(/\s+/g, "-") || fallback;
@@ -527,6 +585,16 @@ export function ProjectGrid({ projects }: { projects: Project[] }) {
                       {p.repoLabel ?? ui.labels.viewSource} <Icon name="external" size={14} />
                     </a>
                   )}
+                  <button
+                    type="button"
+                    className="details-btn"
+                    onClick={(event) => {
+                      projectTriggerRef.current = event.currentTarget;
+                      setSelected(p);
+                    }}
+                  >
+                    {ui.labels.projectDetails}
+                  </button>
                 </div>
               </motion.article>
             );
@@ -558,7 +626,7 @@ export function ProjectGrid({ projects }: { projects: Project[] }) {
               onClick={() => setSelected(null)}
               aria-label={ui.labels.projectClose}
             >
-              ×
+              {ui.navigation.closeSymbol}
             </button>
 
             <p className="kind">{selected.kind}</p>
@@ -666,9 +734,8 @@ export function CopyEmailButton({
 export function ContactForm({ email }: { email: string }) {
   const [err, setErr] = useState<Record<string, string>>({});
   const [msg, setMsg] = useState("");
-  function onSubmit(e: FormEvent<HTMLFormElement>) {
-    e.preventDefault();
-    const fd = new FormData(e.currentTarget);
+  function getValidatedDetails(form: HTMLFormElement) {
+    const fd = new FormData(form);
     const n = String(fd.get("name") || "").trim(),
       senderEmail = String(fd.get("email") || "").trim(),
       message = String(fd.get("message") || "").trim();
@@ -681,11 +748,38 @@ export function ContactForm({ email }: { email: string }) {
     if (message.length === 0) er.message = ui.form.messageRequired;
     else if (message.length < 10) er.message = ui.form.messageError;
     setErr(er);
-    if (Object.keys(er).length) return;
+    if (Object.keys(er).length) return null;
+    return { name: n, senderEmail, message };
+  }
+
+  function onSubmit(e: FormEvent<HTMLFormElement>) {
+    e.preventDefault();
+    const details = getValidatedDetails(e.currentTarget);
+    if (!details) return;
+
+    const mailtoUrl = new URL(`mailto:${email}`);
+    mailtoUrl.searchParams.set(
+      "subject",
+      ui.form.emailSubject.replace("{name}", details.name),
+    );
+    mailtoUrl.searchParams.set(
+      "body",
+      `${ui.form.name}: ${details.name}\n${ui.form.email}: ${details.senderEmail}\n\n${details.message}`,
+    );
+    window.location.href = mailtoUrl.toString();
+    setMsg(ui.form.emailSent);
+  }
+
+  function onWhatsAppClick(event: MouseEvent<HTMLButtonElement>) {
+    const form = event.currentTarget.form;
+    if (!form) return;
+    const details = getValidatedDetails(form);
+    if (!details) return;
+
     const whatsappUrl = new URL(site.whatsapp);
     whatsappUrl.searchParams.set(
       "text",
-      `${ui.form.whatsappMessage}\n\n${ui.form.name}: ${n}\n${ui.form.email}: ${senderEmail}\n${ui.form.message}: ${message}\n\nContact by email: ${email}`,
+      `${ui.form.whatsappMessage}\n\n${ui.form.name}: ${details.name}\n${ui.form.email}: ${details.senderEmail}\n${ui.form.message}: ${details.message}\n\n${ui.form.contactByEmail}: ${email}`,
     );
     const whatsappWindow = window.open(whatsappUrl.toString(), "_blank");
     if (whatsappWindow) {
@@ -695,6 +789,7 @@ export function ContactForm({ email }: { email: string }) {
       setMsg(ui.form.popupBlocked);
     }
   }
+
   return (
     <form onSubmit={onSubmit} noValidate aria-label={ui.form.ariaLabel}>
       <label>
@@ -715,6 +810,9 @@ export function ContactForm({ email }: { email: string }) {
       <div className="row">
         <button className="btn p" type="submit">
           <Icon name="send" size={16} />{ui.form.send}
+        </button>
+        <button className="btn" type="button" onClick={onWhatsAppClick}>
+          <Icon name="whatsapp" size={16} />{ui.form.sendWhatsApp}
         </button>
       </div>
       <p className="ok" role="status">
@@ -744,18 +842,12 @@ export function HeroOrbit({
   label: string;
   tags: string[];
 }) {
-  const ring = (items: [string, string][], cls: string) => (
+  const ring = (items: readonly (readonly [string, string])[], cls: string) => (
     <div className={`orb-ring ${cls}`} aria-hidden="true">
       {items.map(([name, slug], i) => (
         <span className="orb-item" key={name} style={{ ["--i" as string]: i, ["--n" as string]: items.length }}>
           <span className="orb-ico" title={name}>
-            <img
-              className={INV.has(slug) ? "inv" : undefined}
-              src={`${DEV}/${slug}/${slug}-original.svg`}
-              alt=""
-              loading="lazy"
-              onError={(e) => { e.currentTarget.style.visibility = "hidden"; }}
-            />
+            <OrbitTechnologyIcon name={name} slug={slug} />
           </span>
         </span>
       ))}
@@ -777,31 +869,16 @@ export function HeroOrbit({
   );
 }
 
-// src/components/client.tsx (append; make sure `useState` is imported from "react")
-const DEVICON = "https://cdn.jsdelivr.net/gh/devicons/devicon/icons";
-const ICONS: [RegExp, string][] = [
-  [/redux/i, "redux"], [/^react/i, "react"], [/next/i, "nextjs"], [/typescript/i, "typescript"],
-  [/javascript/i, "javascript"], [/tailwind/i, "tailwindcss"], [/material|mui/i, "materialui"],
-  [/framer/i, "framermotion"], [/html/i, "html5"], [/css/i, "css3"], [/vite/i, "vitejs"],
-  [/axios/i, "axios"], [/bootstrap/i, "bootstrap"], [/node/i, "nodejs"],
-  [/mongo/i, "mongodb"], [/azure/i, "azure"],
-  [/github/i, "github"], [/^git$/i, "git"], [/gitlab/i, "gitlab"],
-  [/cloudflare/i, "cloudflare"], [/figma/i, "figma"],
-];
-const INVERT = new Set(["nextjs", "github", "express"]);
-const iconFor = (label: string) => ICONS.find(([re]) => re.test(label))?.[1];
-const initials = (label: string) =>
-  label.replace(/[^A-Za-z0-9 ]/g, " ").split(/\s+/).filter(Boolean).slice(0, 2).map((w) => w[0]).join("").toUpperCase();
-
-function SkillVisual({ label, slug }: { label: string; slug?: string }) {
+function OrbitTechnologyIcon({ name, slug }: { name: string; slug: string }) {
   const [failed, setFailed] = useState(false);
-
-  if (!slug || failed) return <b>{initials(label)}</b>;
+  if (failed) {
+    return <Icon name={SKILL_ICON_FALLBACKS[name] ?? "code"} size={20} />;
+  }
 
   return (
     <img
-      className={INVERT.has(slug) ? "inv" : undefined}
-      src={`${DEVICON}/${slug}/${slug}-original.svg`}
+      className={INV.has(slug) ? "inv" : undefined}
+      src={`${DEV}/${slug}/${slug}-original.svg`}
       alt=""
       loading="lazy"
       onError={() => setFailed(true)}
@@ -810,52 +887,32 @@ function SkillVisual({ label, slug }: { label: string; slug?: string }) {
 }
 
 export function SkillsBoard({ skills }: { skills: SkillCategory[] }) {
-  const [k, setK] = useState(0);
-  const cur = skills[k];
   return (
-    <div className="skb">
-      <div className="skb-tabs" role="tablist" aria-label={ui.labels.skillsTablist}>
-        {skills.map((s, i) => (
-          <button
-            key={s.title}
-            role="tab"
-            id={`skb-tab-${i}`}
-            aria-selected={i === k}
-            aria-controls="skb-panel"
-            className="skb-tab"
-            onClick={() => setK(i)}
-          >
-            <i>{s.icon ?? initials(s.title)}</i>
-            <span>{s.title}</span>
-            <em>{String(s.items.length).padStart(2, "0")}</em>
-          </button>
-        ))}
-      </div>
-
-      <div className="skb-panel" id="skb-panel" role="tabpanel" aria-labelledby={`skb-tab-${k}`}>
-        <div className="skb-head">
-          <h3>{cur.title}</h3>
-          <span>{cur.items.length} {ui.labels.skillsCount}</span>
-        </div>
-        <ul className="skb-grid" key={k}>
-          {cur.items.map((item, i) => {
-            const slug = iconFor(item);
-            return (
-              <li className="sk-t" key={item} style={{ ["--d" as string]: `${i * 45}ms` }}>
-                <span className="sk-ic">
-                  <SkillVisual label={item} slug={slug} />
-                </span>
-                {item}
+    <div className="skills-catalog">
+      {skills.map((category) => (
+        <article
+          className={`skill-group${category.layout === "strip" ? " skill-group-strip" : ""}`}
+          key={category.title}
+        >
+          <header className="skill-group-head">
+            <span className="skill-group-icon">
+              <Icon name={category.icon ?? "code"} size={19} />
+            </span>
+            <div className="skill-group-title">
+              <h3>{category.title}</h3>
+              {category.badge && <span className="skill-group-badge">{category.badge}</span>}
+            </div>
+          </header>
+          <ul className="skill-list">
+            {category.items.map((item) => (
+              <li className="skill-chip" key={item}>
+                <SkillVisual name={item} />
+                <span className="skill-label">{item}</span>
               </li>
-            );
-          })}
-        </ul>
-      </div>
-
-      {/* full list for ATS / SEO / screen readers */}
-      <ul className="sr-only">
-        {skills.flatMap((s) => s.items).map((i) => <li key={i}>{i}</li>)}
-      </ul>
+            ))}
+          </ul>
+        </article>
+      ))}
     </div>
   );
 }
@@ -902,7 +959,7 @@ export function CertsAndEducation({
                 <img
                   className="ce-thumb"
                   src={c.image}
-                  alt={`${c.t} certificate thumbnail`}
+                  alt={ui.labels.certificateImageAlt.replace("{name}", c.t)}
                   loading="lazy"
                 />
               )}
@@ -943,7 +1000,6 @@ export function ContactIntro({
 }) {
   return (
     <div className="cc-left">
-      <span className="cc-status"><i />{ui.labels.contactStatus}</span>
       <span className="eyebrow">{eyebrow}</span>
       <h2 id="contact-heading">{title}</h2>
       <p className="cc-text">{text}</p>

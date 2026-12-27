@@ -80,7 +80,7 @@ export function ResumeSections({
         </p>
       ))}
 
-      <h2>{ui.resume.certifications}</h2>
+      <h3>{ui.resume.certifications}</h3>
       {certifications.map((item) => (
         <p key={item.t}>
           <strong>{item.t}</strong>, {item.d}

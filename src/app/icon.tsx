@@ -1,6 +1,6 @@
 export const dynamic = "force-static";
 import { ImageResponse } from "next/og";
-import siteJson from "@/data/site.json";
+import { site } from "@/data/site";
 
 export const size = { width: 64, height: 64 };
 export const contentType = "image/png";
@@ -22,7 +22,7 @@ export default function Icon() {
           fontWeight: 800,
         }}
       >
-        {siteJson.initials}
+        {site.initials}
       </div>
     ),
     size,

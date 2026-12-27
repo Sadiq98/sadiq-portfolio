@@ -1,10 +1,12 @@
-import siteJson from "./site.json";
+import { site } from "./site";
 import portfolioJson from "./portfolio.json";
+
+export { site };
 
 export type Certification = {
   t: string;
   d: string;
-  kind: string;
+  kind?: string;
   href?: string;
   image?: string;
 };
@@ -17,23 +19,18 @@ export type Education = {
 };
 
 export type SkillCategory = {
-  icon?: string;
+  icon?: "code" | "layers" | "server" | "shield" | "users";
   title: string;
-  blurb?: string;
+  badge?: string;
+  layout?: "strip";
   items: string[];
 };
 
-export const site = {
-  ...siteJson,
-  url: process.env.NEXT_PUBLIC_SITE_URL ?? siteJson.url,
-};
 export type SiteProfile = typeof site;
 
 export const stats = portfolioJson.stats;
-export const skills: SkillCategory[] = portfolioJson.skills;
-export const resumeSkills = skills.filter(
-  (skill) => skill.icon !== "UP" && !skill.title.toLowerCase().includes("upskilling")
-);
+export const skills = portfolioJson.skills as SkillCategory[];
+export const resumeSkills = skills;
 export const education: Education[] = portfolioJson.education;
 export const certifications: Certification[] = portfolioJson.certifications;
 
@@ -52,15 +49,6 @@ export type Experience = {
   stack: string[];
 };
 
-export type AboutHighlight = {
-  kicker: string;
-  title: string;
-  text: string;
-  icon: "chart" | "design" | "code" | "external";
-};
-
-export const aboutHighlights: AboutHighlight[] =
-  portfolioJson.aboutHighlights as AboutHighlight[];
 export const experience: Experience[] = portfolioJson.experience;
 
 export type Project = {

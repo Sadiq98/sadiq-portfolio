@@ -1,151 +1,131 @@
 {
   "stats": [
     {
-      "value": "4+ Yrs",
+      "value": "4+ years",
       "label": "Frontend & Full-Stack · FinTech & Enterprise Web"
-    }
-  ],
-  "aboutHighlights": [
-    {
-      "kicker": "4+ YEARS",
-      "title": "Enterprise & client work",
-      "text": "Core banking fintech and custom React web apps.",
-      "icon": "chart"
-    },
-    {
-      "kicker": "UI MODERNIZATION",
-      "title": "Legacy screens to React",
-      "text": "Silverlight/XAML migrations, Growth School UX, and MCA fundamentals.",
-      "icon": "design"
-    },
-    {
-      "kicker": "FRONTEND ENGINEERING",
-      "title": "Design to implementation",
-      "text": "Reusable React components, Redux state, REST APIs, and responsive interfaces.",
-      "icon": "code"
-    },
-    {
-      "kicker": "LIVE DELIVERY",
-      "title": "Production & coordination",
-      "text": "Azure releases, mentoring, and bank coordination around financial year-end cutoffs.",
-      "icon": "external"
     }
   ],
   "skills": [
     {
-      "icon": "</>",
-      "title": "Frontend",
-      "blurb": "Frontend technologies used to build and maintain web interfaces.",
+      "icon": "code",
+      "title": "Core Frontend",
       "items": [
-        "HTML5",
-        "CSS3",
-        "JavaScript (ES6+)",
-        "React.js",
-        "Redux Toolkit",
+        "React",
         "TypeScript",
-        "Tailwind CSS",
-        "Material UI (MUI)",
-        "Bootstrap",
         "Next.js",
+        "Redux",
+        "MUI",
+        "Tailwind CSS",
         "Vite"
       ]
     },
     {
-      "icon": "UI",
-      "title": "Architecture & Performance",
-      "blurb": "Frontend architecture and techniques used in application delivery.",
+      "icon": "layers",
+      "title": "Architecture & UI Systems",
       "items": [
-        "Component-Based Architecture",
-        "Reusable Component Libraries",
-        "State Management",
-        "Responsive Web Design",
-        "Legacy Application Modernization (Silverlight/XAML to React)"
+        "XAML-to-React",
+        "Design Systems",
+        "Core Web Vitals",
+        "Accessibility (WCAG)",
+        "Figma / UI/UX"
       ]
     },
     {
-      "icon": "API",
-      "title": "Backend & Data (Working Knowledge)",
-      "blurb": "Backend technologies and integrations used alongside frontend work.",
+      "icon": "server",
+      "title": "Backend & Delivery",
+      "badge": "(Working Knowledge)",
       "items": [
         "Node.js",
-        "RESTful API Integration",
+        "REST APIs",
         "MongoDB",
         "SQL",
-        "JWT Authentication"
-      ]
-    },
-    {
-      "icon": "DEV",
-      "title": "Cloud, Tools & Delivery",
-      "blurb": "Tools used across development, delivery, and production support.",
-      "items": [
+        "JWT",
         "Azure DevOps",
-        "Cloudflare Workers",
-        "Git",
-        "GitHub",
-        "SDLC",
-        "Production Support",
-        "AI Agent Workflows"
+        "Git / GitHub"
       ]
     },
     {
-      "icon": "UX",
-      "title": "Design",
-      "blurb": "Design work and handoff.",
-      "items": ["UI/UX Design", "Figma", "Figma-to-Code Automation"]
+      "icon": "shield",
+      "title": "Testing & AI Workflows",
+      "items": [
+        "Jest",
+        "Playwright (E2E)",
+        "UAT & Release Support",
+        "Sypha AI",
+        "GitHub Copilot",
+        "Claude"
+      ]
     },
     {
-      "icon": "↔",
-      "title": "Soft Skills",
-      "blurb": "Ways of working with teammates and stakeholders.",
+      "icon": "users",
+      "title": "Leadership & Collaboration",
+      "layout": "strip",
       "items": [
-        "Mentoring",
-        "Stakeholder Management",
-        "Cross-Functional Collaboration"
+        "Mentoring & Code Reviews",
+        "Stakeholder Alignment",
+        "Cross-Functional Delivery",
+        "Agile / Sprint Ownership"
       ]
     }
   ],
   "projects": [
+  {
+  "title": "Modernizing FinCORE Core Banking",
+  "cat": "frontend",
+  "kind": "Architecture Case Study · Enterprise FinTech",
+  "status": "Production",
+  "desc": "Sanitized technical breakdown of migrating 150+ legacy Silverlight/XAML FinCORE modules into modular React micro-frontends across 20+ banks—powering customer-centric onboarding, KYC/compliance, loans, and high-volume transactions.",
+  "points": [
     {
-      "title": "Developer Portfolio (This Platform)",
-      "cat": "frontend",
-      "kind": "Next.js 15 App Router · Vercel",
-      "status": "Production",
-      "desc": "Responsive developer portfolio engineered with Next.js 15, React 19, TypeScript, and Framer Motion, deployed on Vercel.",
-      "points": [
-        {
-          "lead": "Modern Next.js Stack",
-          "text": "Built with Next.js App Router, React 19, TypeScript, Framer Motion, dynamic OG share images, and structured SEO metadata."
-        },
-        {
-          "lead": "Automated Build & Deploy",
-          "text": "Configured a Node.js prebuild pipeline to auto-generate an ATS-ready PDF resume on every Vercel production deployment."
-        }
-      ],
-      "tags": ["Next.js", "React 19", "TypeScript", "Framer Motion", "Vercel"],
-      "href": "https://sadiqshaikh-portfolio.vercel.app/",
-      "hrefLabel": "Live",
-      "repo": "https://github.com/Sadiq98/sadiq-portfolio",
-      "repoLabel": "GitHub",
-      "image": ""
+      "lead": "Micro-Frontend & React Architecture",
+      "text": "Migrated monolithic class-based JSX and Redux connect screens to React Hooks, strict TypeScript, Vite, and reusable, WCAG-accessible Material UI components."
     },
+    {
+      "lead": "Compliance, Transactions & Exception Flows",
+      "text": "Engineered multi-step KYC, loan, and RBAC workflows alongside UI support for end-to-end transaction lifecycles and automated exception processing."
+    },
+    {
+      "lead": "Reporting & Core Web Vitals",
+      "text": "Built data-heavy RDL/MIS reporting and customer-centric account views, tuning runtime performance via normalized Redux state, code splitting, and memoization."
+    },
+    {
+      "lead": "Testing, CI/CD & Release Readiness",
+      "text": "Automated checks with Jest and Playwright (E2E) using Sypha AI for refactoring and test scaffolding, supporting on-premise, cloud, and hybrid Azure DevOps releases through March 31 FY-end cutoffs."
+    }
+  ],
+  "tags": [
+    "React",
+    "Redux",
+    "Material UI",
+    "Vite",
+    "Playwright (E2E)",
+    "Jest",
+    "Azure",
+    "Sypha AI"
+  ],
+  "image": "/projects/fincore.png"
+},
     {
       "title": "Phoenix Solutions",
       "cat": "frontend",
       "kind": "Client Website · Design to Production",
       "status": "Production",
-      "desc": "A multi-page client website built with React, Vite, Tailwind CSS, and Framer Motion.",
+      "desc": "Multi-page client website engineering focused on responsive delivery, performance, and lead capture.",
       "points": [
         {
-          "lead": "Client Website",
-          "text": "Built responsive pages with React, Vite, Tailwind CSS, and reusable UI components."
+          "lead": "Multi-Page React Build",
+          "text": "Built reusable, animated pages with React, Vite, Tailwind CSS, and Framer Motion."
         },
         {
-          "lead": "Motion & Responsiveness",
-          "text": "Added Framer Motion transitions and responsive layouts for mobile and desktop."
+          "lead": "Performance & Responsive UX",
+          "text": "Applied lazy loading and responsive layouts for mobile and desktop."
+        },
+        {
+          "lead": "Lead Capture",
+          "text": "Integrated WhatsApp contact flows to help visitors connect with the business."
         }
       ],
-      "tags": ["React.js", "Vite", "Tailwind CSS", "Framer Motion"],
+      "tags": ["React", "Vite", "Tailwind CSS", "Framer Motion"],
       "href": "https://psolutions.co.in/",
       "hrefLabel": "Live",
       "repo": "https://github.com/Sadiq98/phoenix-solutions",
@@ -153,26 +133,22 @@
       "image": "/projects/phoenix.png"
     },
     {
-      "title": "Full-Stack MERN & AI-Assisted CI/CD Lab",
+      "title": "StackPilot — AI-Assisted Platform",
       "cat": "fullstack",
       "kind": "Full-Stack & DevOps · In Progress",
       "status": "In progress",
-      "desc": "End-to-end MERN application integrating JWT authentication, automated CI/CD pipelines, and AI-assisted development workflows.",
+      "desc": "A work-in-progress MERN platform exploring secure JWT authentication, automated CI/CD, and AI-assisted development workflows.",
       "points": [
         {
           "lead": "Full-Stack Architecture",
-          "text": "Developing RESTful Node/Express APIs, MongoDB schemas, and a React/TypeScript client with JWT auth."
+          "text": "Building REST APIs with Node.js and Express, MongoDB data models, and a React/TypeScript client with JWT authentication."
         },
         {
           "lead": "AI & Pipeline Automation",
-          "text": "Streamlining test generation, code scaffolding, and cloud deployments using AI workflows and CI/CD."
+          "text": "Exploring AI-assisted test generation and code scaffolding alongside automated CI/CD workflows."
         }
       ],
-      "tags": ["MERN Stack", "TypeScript", "JWT", "CI/CD", "AI Workflows"],
-      "href": "",
-      "hrefLabel": "",
-      "repo": "",
-      "repoLabel": "",
+      "tags": ["MongoDB", "Express", "React", "Node.js", "TypeScript", "JWT", "CI/CD"],
       "image": ""
     },
     {
@@ -197,127 +173,147 @@
       "image": "/projects/nykaa.jpeg"
     },
     {
-      "title": "Facial Recognition Attendance System",
-      "cat": "academic",
-      "kind": "Academic Project · Aug 2020 – Nov 2020 · VESIT",
-      "status": "Academic",
-      "desc": "Desktop application that automates attendance tracking with real-time facial recognition from a webcam.",
+      "title": "Developer Portfolio (This Platform)",
+      "cat": "frontend",
+      "kind": "Next.js 15 App Router · Vercel",
+      "status": "Production",
+      "desc": "Responsive developer portfolio engineered with Next.js 15, React 19, TypeScript, and Framer Motion, deployed on Vercel.",
       "points": [
         {
-          "lead": "Recognition",
-          "text": "LBPH algorithm matching captured faces against a stored dataset."
+          "lead": "Modern Next.js Stack",
+          "text": "Built with Next.js App Router, React 19, TypeScript, Framer Motion, dynamic OG share images, and structured SEO metadata."
         },
         {
-          "lead": "Interface",
-          "text": "Tkinter desktop UI."
+          "lead": "Automated Build & Deploy",
+          "text": "Configured a Node.js prebuild pipeline to auto-generate an ATS-ready PDF resume on every Vercel production deployment."
         }
       ],
-      "tags": ["Python", "OpenCV", "LBPH", "Tkinter"],
-      "repo": "https://github.com/Sadiq98/Attendance-System-using-OpenCv",
+      "tags": ["Next.js", "React 19", "TypeScript", "Framer Motion", "Vercel"],
+      "href": "https://sadiqshaikh-portfolio.vercel.app/",
+      "hrefLabel": "Live",
+      "repo": "https://github.com/Sadiq98/sadiq-portfolio",
       "repoLabel": "GitHub",
       "image": ""
     }
   ],
-  "experience": [
+"experience": [
+ {
+  "role": "Software Developer",
+  "co": "Finacus Solutions Pvt. Ltd.",
+  "where": "Mumbai · Full-time · Enterprise FinTech",
+  "when": "Feb 2025 – Present",
+  "current": true,
+  "bullets": [
     {
-      "role": "Software Developer (Frontend / React)",
-      "co": "Finacus Solutions Pvt. Ltd.",
-      "where": "Mumbai · Full-time · Enterprise FinTech",
-      "when": "Feb 2025 – Present",
-      "current": true,
-      "bullets": [
-        {
-          "lead": "Core Banking UI",
-          "text": "Build and maintain FinCORE modules across loans, accounts, KYC, and role-based access workflows."
-        },
-        {
-          "lead": "XAML-to-React Migration",
-          "text": "Convert legacy XAML screens into React using the team's component architecture (class-based JSX with Redux connect, plus React Hooks and TypeScript on newer screens)."
-        },
-        {
-          "lead": "Testing & AI Workflows",
-          "text": "Write unit tests, use Sypha AI for faster test scaffolding and refactoring, and review code against React standards."
-        },
-        {
-          "lead": "Year-End Production Cutoffs",
-          "text": "Support Azure production releases around March 31 financial year-end cutoffs under strict uptime expectations."
-        },
-        {
-          "lead": "Cross-Functional Delivery",
-          "text": "Coordinate bank-specific builds with backend, QA, implementation teams, and bank stakeholders through UAT and go-live."
-        },
-        {
-          "lead": "Leadership & Mentoring",
-          "text": "Lead frontend feature tracks and mentor junior developers on React patterns, Git workflows, and build pipelines."
-        }
-      ],
-      "stack": [
-        "React.js",
-        "TypeScript",
-        "Redux Toolkit",
-        "Material UI",
-        "RESTful APIs",
-        "Unit Testing",
-        "Azure DevOps",
-        "Git / GitHub",
-        "Sypha AI"
-      ]
+      "lead": "Core Banking UI & Design Systems",
+      "text": "Build FinCORE Core Banking modules across 20+ banks with React, TypeScript, Redux, MUI, and Vite—delivering WCAG-accessible, customer-centric views for onboarding, loans, accounts, KYC, regulatory compliance, and RBAC."
     },
     {
-      "role": "Freelance Frontend Developer (React)",
-      "co": "Bitmantics",
-      "where": "Mumbai · Freelance · Custom Web Applications",
-      "when": "Sep 2022 – Jan 2025",
-      "current": false,
-      "bullets": [
-        {
-          "lead": "Client Delivery",
-          "text": "Shipped responsive React web applications across healthcare, education, and e-commerce from Figma designs to production."
-        },
-        {
-          "lead": "UI Systems & Performance",
-          "text": "Built reusable Tailwind CSS and Material UI components with code splitting and lazy loading."
-        },
-        {
-          "lead": "API Integration",
-          "text": "Partnered with designers and backend teams on RESTful API integration and Git-based release workflows."
-        }
-      ],
-      "stack": [
-        "React.js",
-        "Tailwind CSS",
-        "Material UI",
-        "RESTful APIs",
-        "Git",
-        "Figma"
-      ]
+      "lead": "End-to-End Transactions & Exception Flows",
+      "text": "Engineer UI workflows for end-to-end transaction lifecycles and automated exception processing, minimizing manual intervention and improving operational speed and accuracy."
     },
     {
-      "role": "Software Developer Intern",
-      "co": "Apical IT Solutions Ltd.",
-      "where": "Mumbai · Internship (During MCA)",
-      "when": "Jan 2022 – Jun 2022",
-      "current": false,
-      "bullets": [
-        {
-          "lead": "Cloud Web Apps",
-          "text": "Developed responsive React and Bootstrap interfaces for Azure-hosted cloud applications and integrated RESTful APIs."
-        },
-        {
-          "lead": "Azure Authentication",
-          "text": "Implemented Azure authentication flows and collaborated via Git workflows under senior engineering mentorship."
-        }
-      ],
-      "stack": [
-        "React.js",
-        "Microsoft Azure",
-        "Authentication",
-        "Bootstrap",
-        "RESTful APIs",
-        "Git"
-      ]
+      "lead": "Micro-Frontend & XAML Migration",
+      "text": "Lead monolithic-to-micro-frontend modernization while migrating 150+ legacy XAML screens to React Hooks and strict TypeScript, retiring class-based JSX and legacy Redux connect patterns."
+    },
+    {
+      "lead": "Insightful Reporting & Performance",
+      "text": "Build data-heavy banking grids and RDL/MIS reporting screens for strategic decision-making, tuning Core Web Vitals via normalized Redux state, code splitting, memoization, and optimized REST API and SQL-backed queries."
+    },
+    {
+      "lead": "Testing & AI-Assisted Workflows",
+      "text": "Expand test coverage with Jest unit tests and Playwright E2E suites, using Sypha AI to accelerate refactoring, test scaffolding, and PR reviews."
+    },
+    {
+      "lead": "Flexible Deployments & FY-End Releases",
+      "text": "Support on-premise, cloud, and hybrid bank deployments via Azure DevOps CI/CD pipelines, Git workflows, and UAT—ensuring uptime through critical March 31 financial year-end cutoffs."
+    },
+    {
+      "lead": "Ownership & Mentoring",
+      "text": "Own sprint deliverables with backend, QA, and bank implementation teams, driving stakeholder alignment and mentoring junior developers via code reviews."
     }
   ],
+  "stack": [
+    "React",
+    "TypeScript",
+    "Redux",
+    "MUI",
+    "Vite",
+    "Micro-Frontends",
+    "XAML-to-React",
+    "Design Systems",
+    "WCAG / Core Web Vitals",
+    "REST APIs",
+    "SQL",
+    "RDL / MIS Reporting",
+    "Jest",
+    "Playwright (E2E)",
+    "Azure DevOps",
+    "Git / GitHub",
+    "Sypha AI"
+  ]
+},
+  {
+    "role": "Software Developer (Frontend / React)",
+    "co": "Bitmantics",
+    "where": "Thane – Mumbai · Full-time · Web & App Solutions",
+    "when": "Sep 2022 – Jan 2025",
+    "current": false,
+    "bullets": [
+      {
+        "lead": "End-to-End Client Delivery",
+        "text": "Engineered responsive web applications from wireframes and Figma designs to production across healthcare, education, e-commerce, and B2B clients."
+      },
+      {
+        "lead": "Traffic & Retention Growth",
+        "text": "Drove a 35% increase in website traffic and 25% higher user retention through SEO-friendly frontend architecture, Core Web Vitals optimization, and UX enhancements."
+      },
+      {
+        "lead": "Reusable UI & Performance",
+        "text": "Built modular component libraries with Tailwind CSS and Material UI, reducing delivery time using code splitting and lazy loading."
+      },
+      {
+        "lead": "API & Cross-Team Integration",
+        "text": "Partnered with designers, digital marketing, and backend teams on RESTful API integrations and Git-based release workflows."
+      }
+    ],
+    "stack": [
+      "React",
+      "JavaScript (ES6+)",
+      "Tailwind CSS",
+      "Material UI",
+      "RESTful APIs",
+      "SEO / Performance",
+      "Git",
+      "Figma"
+    ]
+  },
+  {
+    "role": "Software Developer Intern",
+    "co": "Apical IT Solutions Ltd.",
+    "where": "Mumbai · Internship (During MCA)",
+    "when": "Jan 2022 – Jun 2022",
+    "current": false,
+    "bullets": [
+      {
+        "lead": "SecDynamic (EDOB) SaaS Platform",
+        "text": "Developed responsive React and Bootstrap interfaces for SecDynamic, a cloud-based Electronic Daily Occurrence Book (EDOB) SaaS replacing paper logs with real-time alerts, reports, and activity tracking for the security guarding industry."
+      },
+      {
+        "lead": "Cloud Auth & API Integration",
+        "text": "Implemented Azure authentication flows and integrated RESTful APIs for multi-device web access while collaborating via Git workflows under senior engineering mentorship."
+      }
+    ],
+    "stack": [
+      "React",
+      "Bootstrap",
+      "Microsoft Azure",
+      "Azure Auth",
+      "RESTful APIs",
+      "Git"
+    ]
+  }
+],
   "education": [
     {
       "t": "Master of Computer Applications (MCA)",
@@ -327,33 +323,18 @@
     },
     {
       "t": "Bachelor of Science (B.Sc.) in Information Technology",
-      "d": "University of Mumbai",
+      "d": "Laxman Devram Sonawane College · University of Mumbai",
       "when": "2015 – 2018",
       "meta": "Event Volunteer, Phoenix Tech Fest"
     }
   ],
   "certifications": [
     {
-      "t": "TypeScript",
-      "d": "Coursera",
-      "kind": "TypeScript"
-    },
-    {
-      "t": "React and Redux",
-      "d": "Knowledge Gate",
-      "kind": "React"
-    },
-    {
-      "t": "JavaScript",
-      "d": "Simplilearn",
-      "kind": "JavaScript"
-    },
-    {
       "t": "UX Design Apprenticeship",
-      "d": "Growth School",
-      "kind": "UI/UX",
-      "href": "",
-      "image": ""
+      "d": "UX Design · Growth School",
+      "kind": "Apprenticeship",
+      "href": "https://drive.google.com/file/d/1VLQY-TQijDtiprUSAghVNNVz_FvcIxmD/view?usp=sharing",
+      "image": "/certificates/uxdesign.png"
     }
   ]
 }

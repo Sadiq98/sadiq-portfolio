@@ -27,7 +27,10 @@ export default function Resume() {
           <a
             className="btn p noprint"
             href="/resume.pdf"
-            download={`${site.name.replace(/\s+/g, "-")}-Resume.pdf`}
+            download={ui.controls.resumeDownloadFilename.replace(
+              "{name}",
+              site.name.replace(/\s+/g, "-"),
+            )}
           >
             {ui.controls.downloadPdf}
           </a>

@@ -1,8 +1,30 @@
 const fs = require("node:fs");
 const path = require("node:path");
+require("@next/env").loadEnvConfig(process.cwd());
 const portfolio = require("../src/data/portfolio.json");
-const site = require("../src/data/site.json");
 const ui = require("../src/data/ui.json");
+
+function requiredPublicEnv(name) {
+  const value = process.env[name]?.trim();
+  if (!value) throw new Error(`Missing required environment variable: ${name}`);
+  return value;
+}
+
+const site = {
+  name: requiredPublicEnv("NEXT_PUBLIC_SITE_NAME"),
+  title: requiredPublicEnv("NEXT_PUBLIC_SITE_TITLE"),
+  location: requiredPublicEnv("NEXT_PUBLIC_SITE_LOCATION"),
+  email: requiredPublicEnv("NEXT_PUBLIC_EMAIL"),
+  phoneCountryCode: requiredPublicEnv("NEXT_PUBLIC_PHONE_COUNTRY_CODE"),
+  whatsappPhone: requiredPublicEnv("NEXT_PUBLIC_WHATSAPP_PHONE"),
+  callPhone: requiredPublicEnv("NEXT_PUBLIC_CALL_PHONE"),
+  linkedin: requiredPublicEnv("NEXT_PUBLIC_LINKEDIN_URL"),
+  github: requiredPublicEnv("NEXT_PUBLIC_GITHUB_URL"),
+  summary: [
+    requiredPublicEnv("NEXT_PUBLIC_PROFILE_SUMMARY_1"),
+    requiredPublicEnv("NEXT_PUBLIC_PROFILE_SUMMARY_2"),
+  ],
+};
 
 const lines = [];
 
