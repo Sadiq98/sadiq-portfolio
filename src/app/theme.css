@@ -1,93 +1,70 @@
-/* Ledger theme: deep slate + amber. Loaded after globals.css, so it only overrides. */
-:root {
-  --bg: #0f1b2d;
-  --surface: #15233a;
-  --surface-2: #1b2c47;
-  --line: #2b4062;
-  --text: #eef3fa;
-  --muted: #a3b3c9;
-  --a: #ffb454;
-  --b: #5fd3c0;
-  --c: #86bbff;
-  --glass: rgba(15, 27, 45, 0.9);
-  --r: 12px;
-  --ink-on-a: #1a1205;
-}
-[data-theme="light"] {
-  --bg: #eef2f7;
-  --surface: #ffffff;
-  --surface-2: #e4eaf3;
-  --line: #cdd7e6;
-  --text: #0f1b2d;
-  --muted: #53647c;
-  --a: #b45309;
-  --b: #0f766e;
-  --c: #1d4ed8;
-  --glass: rgba(238, 242, 247, 0.92);
-  --ink-on-a: #ffffff;
-}
-
 body {
   background:
-    linear-gradient(var(--line) 1px, transparent 1px) 0 0 / 100% 64px,
+    radial-gradient(ellipse 48rem 34rem at 10% -12%, color-mix(in srgb, var(--a) 11%, transparent), transparent 72%),
+    radial-gradient(ellipse 42rem 30rem at 100% 28%, color-mix(in srgb, var(--c) 7%, transparent), transparent 74%),
     var(--bg);
-  background-attachment: fixed;
 }
-[data-theme="light"] body { background-image: linear-gradient(rgba(15, 27, 45, 0.04) 1px, transparent 1px); }
 
+.top { border-bottom-color: color-mix(in srgb, var(--line) 75%, transparent); box-shadow: 0 10px 36px -30px rgba(0, 0, 0, 0.8); }
 .orb { display: none; }
-section { border-bottom: 0; }
+section { padding-block: clamp(52px, 6vw, 80px); border-bottom: 0; }
 section + section::before {
   content: "";
   position: absolute; top: 0; left: 50%; width: min(1144px, calc(100% - 56px));
   height: 1px; transform: translateX(-50%);
-  background: repeating-linear-gradient(90deg, var(--line) 0 6px, transparent 6px 12px);
+  background: linear-gradient(90deg, transparent, var(--line) 12%, var(--line) 88%, transparent);
 }
 
 /* Type: tighter, heavier display; sentence-case labels */
 h1, h2 { font-weight: 650; }
 h2 { font-size: clamp(1.9rem, 4vw, 2.9rem); letter-spacing: -0.045em; }
+h1, h2, h3 { text-wrap: pretty; }
 .eyebrow { text-transform: none; letter-spacing: 0; font-weight: 600; font-size: 0.9rem; color: var(--a); }
-.section-heading { border-left: 3px solid var(--a); padding-left: 18px; margin-bottom: 36px; }
+.section-heading { border: 0; padding: 0; margin-bottom: 28px; }
 
 /* Buttons: solid amber primary, flat secondary */
-.btn { border-radius: 10px; background: transparent; border: 1px solid var(--line); }
+.btn { border-radius: 12px; background: color-mix(in srgb, var(--surface) 72%, transparent); border: 1px solid var(--line); }
 .btn:hover { border-color: var(--a); transform: none; background: color-mix(in srgb, var(--a) 8%, transparent); }
-.btn.p { background: var(--a); color: var(--ink-on-a); border-color: var(--a); font-weight: 650; }
+.btn.p { background: linear-gradient(135deg, var(--a), color-mix(in srgb, var(--a) 82%, #fff)); color: var(--ink-on-a); border-color: transparent; font-weight: 700; box-shadow: 0 10px 26px -18px var(--a); }
 .btn.p:hover { background: color-mix(in srgb, var(--a) 88%, #fff); }
 
 /* Hero */
-.hero { padding-top: clamp(40px, 5vw, 64px); }
-.hero h1 { font-size: clamp(3.4rem, 8.4vw, 6.6rem); line-height: 0.92; letter-spacing: -0.07em; font-weight: 700; }
-.hero .role { color: var(--a); font-weight: 600; font-size: clamp(1.05rem, 1.8vw, 1.3rem); }
-.hero .lead { max-width: 34rem; font-size: 1.12rem; color: var(--muted); }
-.badge { border-radius: 8px; border: 1px solid var(--line); background: var(--surface); }
+.hero { padding: clamp(40px, 5vw, 64px) 0 clamp(52px, 6vw, 76px); }
+.hero h1 { font-size: clamp(3.4rem, 8.4vw, 6.6rem); line-height: 0.94; letter-spacing: -0.075em; font-weight: 750; }
+.hero .role { color: var(--a); font: 650 clamp(1.02rem, 1.8vw, 1.28rem) var(--sans); letter-spacing: -0.02em; }
+.hero .lead { max-width: 38rem; font-size: 1.04rem; color: var(--muted); line-height: 1.75; }
+.badge { border-radius: 999px; border: 1px solid color-mix(in srgb, var(--b) 28%, var(--line)); background: color-mix(in srgb, var(--b) 8%, var(--surface)); }
 .badge .dot { background: var(--b); box-shadow: 0 0 0 4px color-mix(in srgb, var(--b) 22%, transparent); }
 
-/* Cards: flatter, less templated */
-.job-card, .card { border-radius: var(--r); box-shadow: none; background: var(--surface); border: 1px solid var(--line); }
+/* Cards share one surface treatment and use color only for hierarchy. */
+.job-card, .proj, .skill-group, .ce-card, .card { border-radius: var(--r); box-shadow: 0 18px 42px -34px rgba(0, 0, 0, 0.72); background: linear-gradient(155deg, color-mix(in srgb, var(--surface) 96%, #fff 4%), var(--surface)); border: 1px solid var(--line); }
 .job-card { border-left: 3px solid var(--a); }
 .tl { border-left-color: var(--line); }
 .tl > li::before { background: var(--a); border-color: var(--bg); }
 .chip { border-radius: 6px; font-family: var(--mono); font-size: 0.76rem; }
 .chip.live { background: color-mix(in srgb, var(--b) 18%, transparent); color: var(--b); border-color: transparent; }
-.proj:hover { border-color: var(--a); }
+.proj { overflow: hidden; }
+.proj:hover { border-color: color-mix(in srgb, var(--a) 72%, var(--line)); box-shadow: 0 24px 48px -34px color-mix(in srgb, var(--a) 45%, transparent); }
 .progress { background: var(--a); }
+.links a { position: relative; transition: color 0.18s ease; }
+.links a::after { position: absolute; right: 0; bottom: -8px; left: 0; height: 2px; border-radius: 2px; background: var(--a); content: ""; transform: scaleX(0); transform-origin: left; transition: transform 0.18s ease; }
+.links a:hover::after, .links a:focus-visible::after { transform: scaleX(1); }
 
 @media (max-width: 860px) { .hero h1 { font-size: clamp(3rem, 15vw, 4.4rem); } }
 
 /* Projects: horizontal snap rail */
-#projects .section-heading { margin-bottom: 22px; }
+#expertise .section-heading, #projects .section-heading { margin-bottom: 22px; }
 #projects .filters { margin-bottom: 14px; }
-#projects .grid2 { display: flex; gap: 12px; overflow-x: auto; scroll-snap-type: x mandatory; padding: 6px 2px 20px; scrollbar-color: var(--a) var(--surface-2); }
+#projects .grid2 { display: flex; gap: 16px; overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x mandatory; scroll-padding-inline: 2px; padding: 6px 2px 20px; scrollbar-color: var(--a) var(--surface-2); scrollbar-width: thin; }
 #projects .grid2 > * { flex: 0 0 min(390px, 86vw); scroll-snap-align: start; }
-#projects .filters { flex-wrap: wrap; }
 .project-status.planned, .project-status.academic { background: var(--surface-2); color: var(--c); border: 1px solid var(--line); }
 .project-status.in-progress { background: color-mix(in srgb, var(--a) 18%, transparent); color: var(--a); }
 
 /* Contact: one primary action, quiet icon links */
 .contact2 { display: grid; grid-template-columns: 1fr 1fr; gap: 44px; align-items: start; }
 @media (max-width: 860px) { .contact2 { grid-template-columns: 1fr; gap: 28px; } }
+
+::selection { background: color-mix(in srgb, var(--a) 34%, transparent); color: var(--text); }
 
 .orbit { position: relative; width: min(100%, 460px); aspect-ratio: 1; justify-self: center; container-type: inline-size; }
 .orbit::before, .orbit::after { content: ""; position: absolute; border-radius: 50%; border: 1px dashed var(--line); inset: 23%; }
@@ -122,7 +99,6 @@ h2 { font-size: clamp(1.9rem, 4vw, 2.9rem); letter-spacing: -0.045em; }
 
 
 #expertise { padding-block: clamp(48px, 5vw, 64px); }
-#expertise .section-heading { margin-bottom: 22px; padding-bottom: 14px; }
 .skills-catalog { display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; }
 .skill-group {
   --skill-accent: var(--a);

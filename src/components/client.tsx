@@ -152,15 +152,6 @@ export function Icon({ name, size = 18 }: { name: IconName; size?: number }) {
     case "whatsapp":
       shape = <><path {...common} d="M20.2 11.7a8.2 8.2 0 0 1-12.1 7.2L3 20l1.2-4.8a8.2 8.2 0 1 1 16-3.5Z" /><path {...common} d="M8.2 7.8c.2-.5.5-.5.8-.5h.5c.2 0 .4.1.5.4l.7 1.7c.1.2.1.4-.1.6l-.6.7c-.2.2-.2.4-.1.6.5.9 1.2 1.6 2.1 2.1.2.1.4.1.6-.1l.7-.8c.2-.2.4-.2.6-.1l1.7.8c.3.1.4.3.4.5 0 .3-.2 1.2-.7 1.6-.5.5-1.1.7-1.8.6-1-.1-2.4-.7-3.8-1.9-1.1-1-1.9-2.3-2.1-3.3-.2-1 .2-1.8.6-2.3Z" /></>;
       break;
-      case "api":
-      shape = (
-        <>
-          <path {...common} d="M8 7 4 11l4 4" />
-          <path {...common} d="m16 7 4 4-4 4" />
-          <path {...common} d="M4 11h16" />
-        </>
-      );
-      break;
     case "network":
       shape = (
         <>
@@ -311,6 +302,30 @@ export function Reveal({
     >
       {children}
     </motion.div>
+  );
+}
+
+export function SectionHeading({
+  eyebrow,
+  title,
+  description,
+  id,
+}: {
+  eyebrow: string;
+  title: string;
+  description?: string;
+  id?: string;
+}) {
+  return (
+    <Reveal>
+      <div className="section-heading">
+        <div>
+          <span className="eyebrow">{eyebrow}</span>
+          <h2 id={id}>{title}</h2>
+        </div>
+        {description && <p className="sub">{description}</p>}
+      </div>
+    </Reveal>
   );
 }
 
@@ -961,8 +976,6 @@ export function SkillsBoard({ skills }: { skills: SkillCategory[] }) {
   );
 }
 
-
-const mono = (s: string) => s.split(/\s+/).map((w) => w[0]).join("").slice(0, 2).toUpperCase();
 
 export function CertsAndEducation({
   certs,

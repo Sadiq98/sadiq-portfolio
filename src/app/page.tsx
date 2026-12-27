@@ -10,6 +10,7 @@ import {
   SkillsBoard,
   CertsAndEducation,
   ContactIntro,
+  SectionHeading,
 } from "@/components/client";
 import {
   site,
@@ -81,30 +82,21 @@ export default function Home() {
 
         <section id="expertise">
           <div className="wrap">
-            <Reveal>
-              <div className="section-heading">
-                <div>
-                  <span className="eyebrow">{ui.labels.expertiseEyebrow}</span>
-                  <h2>{ui.labels.expertiseTitle}</h2>
-                </div>
-                <p className="sub">{ui.labels.expertiseSub}</p>
-              </div>
-            </Reveal>
-         <SkillsBoard skills={skills} />
+            <SectionHeading
+              eyebrow={ui.labels.expertiseEyebrow}
+              title={ui.labels.expertiseTitle}
+              description={ui.labels.expertiseSub}
+            />
+            <SkillsBoard skills={skills} />
           </div>
         </section>
 
-
         <section id="experience">
           <div className="wrap">
-            <Reveal>
-              <div className="section-heading">
-                <div>
-                  <span className="eyebrow">{ui.labels.experienceEyebrow}</span>
-                  <h2>{ui.labels.experienceTitle}</h2>
-                </div>
-              </div>
-            </Reveal>
+            <SectionHeading
+              eyebrow={ui.labels.experienceEyebrow}
+              title={ui.labels.experienceTitle}
+            />
             <ol className="tl timeline">
               {experience.map((item) => (
                 <li key={item.co}>
@@ -149,27 +141,20 @@ export default function Home() {
         
         <section id="projects">
           <div className="wrap">
-            <Reveal>
-              <div className="section-heading">
-                <div>
-                  <span className="eyebrow">{ui.labels.projectsEyebrow}</span>
-                  <h2>{ui.labels.projectsTitle}</h2>
-                </div>
-              </div>
-            </Reveal>
+            <SectionHeading
+              eyebrow={ui.labels.projectsEyebrow}
+              title={ui.labels.projectsTitle}
+            />
             <ProjectGrid projects={projects} />
           </div>
         </section>
         <section id="certifications" aria-labelledby="education-heading">
           <div className="wrap">
-            <Reveal>
-              <div className="section-heading">
-                <div>
-                  <span className="eyebrow">{ui.labels.educationEyebrow}</span>
-                  <h2 id="education-heading">{ui.labels.educationTitle}</h2>
-                </div>
-              </div>
-            </Reveal>
+            <SectionHeading
+              eyebrow={ui.labels.educationEyebrow}
+              title={ui.labels.educationTitle}
+              id="education-heading"
+            />
             <CertsAndEducation
               certs={certifications}
               education={education}

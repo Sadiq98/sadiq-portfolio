@@ -35,10 +35,6 @@ export const site = {
     process.env.NEXT_PUBLIC_LINKEDIN_URL,
   ),
   github: requiredPublicEnv("NEXT_PUBLIC_GITHUB_URL", process.env.NEXT_PUBLIC_GITHUB_URL),
-  live: requiredPublicEnv(
-    "NEXT_PUBLIC_PHOENIX_LIVE_URL",
-    process.env.NEXT_PUBLIC_PHOENIX_LIVE_URL,
-  ),
   description: ui.labels.siteDescription,
   summary: ui.labels.heroSummary,
 };
