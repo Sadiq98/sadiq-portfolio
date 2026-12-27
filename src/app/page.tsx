@@ -71,7 +71,7 @@ export default function Home() {
             </div>
 
             <HeroOrbit
-              avatar={site.avatar}
+              avatar={site.avatar1}
               stat={stats[0]?.value}
               label={ui.navigation.profileAriaLabel}
               tags={ui.labels.heroTags}
@@ -90,7 +90,7 @@ export default function Home() {
                 <p className="sub">{ui.labels.expertiseSub}</p>
               </div>
             </Reveal>
-            <SkillsBoard skills={skills} />
+         <SkillsBoard skills={skills} />
           </div>
         </section>
 
@@ -146,6 +146,7 @@ export default function Home() {
           </div>
         </section>
 
+        
         <section id="projects">
           <div className="wrap">
             <Reveal>

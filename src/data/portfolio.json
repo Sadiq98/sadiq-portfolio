@@ -69,42 +69,6 @@
     }
   ],
   "projects": [
-  {
-  "title": "Modernizing FinCORE Core Banking",
-  "cat": "frontend",
-  "kind": "Architecture Case Study · Enterprise FinTech",
-  "status": "Production",
-  "desc": "Sanitized technical breakdown of migrating 150+ legacy Silverlight/XAML FinCORE modules into modular React micro-frontends across 20+ banks—powering customer-centric onboarding, KYC/compliance, loans, and high-volume transactions.",
-  "points": [
-    {
-      "lead": "Micro-Frontend & React Architecture",
-      "text": "Migrated monolithic class-based JSX and Redux connect screens to React Hooks, strict TypeScript, Vite, and reusable, WCAG-accessible Material UI components."
-    },
-    {
-      "lead": "Compliance, Transactions & Exception Flows",
-      "text": "Engineered multi-step KYC, loan, and RBAC workflows alongside UI support for end-to-end transaction lifecycles and automated exception processing."
-    },
-    {
-      "lead": "Reporting & Core Web Vitals",
-      "text": "Built data-heavy RDL/MIS reporting and customer-centric account views, tuning runtime performance via normalized Redux state, code splitting, and memoization."
-    },
-    {
-      "lead": "Testing, CI/CD & Release Readiness",
-      "text": "Automated checks with Jest and Playwright (E2E) using Sypha AI for refactoring and test scaffolding, supporting on-premise, cloud, and hybrid Azure DevOps releases through March 31 FY-end cutoffs."
-    }
-  ],
-  "tags": [
-    "React",
-    "Redux",
-    "Material UI",
-    "Vite",
-    "Playwright (E2E)",
-    "Jest",
-    "Azure",
-    "Sypha AI"
-  ],
-  "image": "/projects/fincore.png"
-},
     {
       "title": "Phoenix Solutions",
       "cat": "frontend",
