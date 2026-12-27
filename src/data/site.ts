@@ -11,6 +11,7 @@ export const site = {
   name: requiredPublicEnv("NEXT_PUBLIC_SITE_NAME", process.env.NEXT_PUBLIC_SITE_NAME),
   initials: requiredPublicEnv("NEXT_PUBLIC_SITE_INITIALS", process.env.NEXT_PUBLIC_SITE_INITIALS),
   avatar: requiredPublicEnv("NEXT_PUBLIC_SITE_AVATAR", process.env.NEXT_PUBLIC_SITE_AVATAR),
+  avatar1: requiredPublicEnv("NEXT_PUBLIC_SITE_AVATAR1", process.env.NEXT_PUBLIC_SITE_AVATAR1),
   title: requiredPublicEnv("NEXT_PUBLIC_SITE_TITLE", process.env.NEXT_PUBLIC_SITE_TITLE),
   location: requiredPublicEnv("NEXT_PUBLIC_SITE_LOCATION", process.env.NEXT_PUBLIC_SITE_LOCATION),
   phoneCountryCode: requiredPublicEnv(
