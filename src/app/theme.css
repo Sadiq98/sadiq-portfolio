@@ -83,7 +83,7 @@ h1, h2, h3 { text-wrap: pretty; }
 .orb-ico { position: absolute; width: 11cqw; height: 11cqw; margin: -5.5cqw; display: grid; place-items: center; border-radius: 50%; background: var(--surface); border: 1px solid var(--line); box-shadow: 0 8px 20px -10px rgba(0, 0, 0, 0.6); rotate: calc(-360deg / var(--n) * var(--i)); animation: orb-spin-neg 38s linear infinite; }
 .orb-ring.out .orb-ico { animation: orb-spin 62s linear infinite; }
 .orb-ico img { width: 56%; height: 56%; }
-[data-theme="dark"] .orb-ico img.inv { filter: invert(1); }
+[data-theme="light"] .orb-ico img.inv { filter: invert(1); }
 
 .orb-tag { position: absolute; z-index: 2; padding: 7px 13px; border: 1px solid var(--line); border-radius: 999px; background: var(--glass); backdrop-filter: blur(8px); font-size: clamp(0.66rem, 2.9cqw, 0.82rem); font-weight: 650; white-space: nowrap; animation: orb-bob 6s ease-in-out infinite; }
 .orb-tag.t0 { top: 3%; left: -2%; color: var(--a); }
@@ -123,7 +123,7 @@ h1, h2, h3 { text-wrap: pretty; }
 .skill-list { display: flex; flex-wrap: wrap; gap: 7px; margin: 0; padding: 0; list-style: none; }
 .skill-chip { display: inline-flex; min-width: 0; min-height: 34px; align-items: center; justify-content: center; gap: 7px; padding: 5px 9px; border: 1px solid var(--line); border-radius: 999px; background: color-mix(in srgb, var(--surface) 92%, var(--skill-accent)); color: var(--text); transition: border-color 0.18s, background-color 0.18s, transform 0.18s; }
 .skill-chip img, .skill-chip > .icon { width: 17px; height: 17px; flex: none; object-fit: contain; }
-[data-theme="dark"] .skill-chip img.inv { filter: invert(1); }
+[data-theme="light"] .skill-chip img.inv { filter: invert(1); }
 .skill-label { font-size: 0.7rem; line-height: 1.2; white-space: nowrap; }
 .skill-chip:hover { transform: translateY(-1px); border-color: color-mix(in srgb, var(--skill-accent) 48%, var(--line)); background: color-mix(in srgb, var(--surface) 84%, var(--skill-accent) 16%); }
 .skill-group-strip { display: grid; grid-template-columns: minmax(220px, 0.38fr) minmax(0, 1fr); align-items: center; gap: 16px; }
