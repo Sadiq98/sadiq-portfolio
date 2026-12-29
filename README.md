@@ -29,7 +29,7 @@ These values are included in the public site bundle because the portfolio displa
 **Frontend-Focused Full-Stack Developer** · Mumbai, India
 
 ## Skills
-React · TypeScript · Next.js · Redux · MUI · Tailwind CSS · Vite · Micro-Frontends (MFEs) · XAML-to-React · Design Systems · REST APIs · SQL · Node.js · Express.js · MongoDB · JWT · Jest · Playwright · Azure DevOps · Git / GitHub · Sypha AI · Copilot · Claude · Tkinter
+React · TypeScript · Next.js · Redux · MUI · Tailwind CSS · Vite · Micro-Frontends (MFEs) · XAML-to-React · Design Systems · REST APIs · SQL · Node.js · Express.js · MongoDB · JWT · Playwright · Azure DevOps · Git / GitHub · Sypha AI · Copilot · Claude · Tkinter
 
 ## Experience
 - **Software Developer** — Finacus Solutions Pvt. Ltd. (Feb 2025 – Present)
