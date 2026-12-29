@@ -43,7 +43,10 @@
         "Node.js",
         "Express.js",
         "MongoDB",
-        "JWT"
+        "JWT",
+        "Micro-Frontends (MFEs)",
+        "Jest",
+        "Tkinter"
       ]
     },
     {
@@ -91,14 +94,18 @@
           "text": "Integrated WhatsApp contact flows to help visitors connect with the business."
         }
       ],
-      "tags": ["React", "Vite", "Tailwind CSS", "Framer Motion"],
+      "tags": [
+        "React",
+        "Vite",
+        "Tailwind CSS",
+        "Framer Motion"
+      ],
       "href": "https://psolutions.co.in/",
       "hrefLabel": "Live",
       "repo": "https://github.com/Sadiq98/phoenix-solutions",
       "repoLabel": "GitHub",
       "image": "/projects/phoenix.png"
     },
-
     {
       "title": "Nykaa Fashion: Stories & Reels",
       "cat": "ux",
@@ -115,7 +122,12 @@
           "text": "Documented the concept in Figma and a published Medium case study."
         }
       ],
-      "tags": ["Figma", "UI/UX Design", "Prototyping", "User Research"],
+      "tags": [
+        "Figma",
+        "UI/UX Design",
+        "Prototyping",
+        "User Research"
+      ],
       "href": "https://medium.com/@sadiq-shaikh/unleashing-the-potential-of-stories-and-reels-increasing-user-engagement-and-sales-in-the-nykaa-4f87483a749?sharedUserId=sadiq-shaikh",
       "hrefLabel": "Medium",
       "image": "/projects/nykaa.jpeg"
@@ -136,14 +148,20 @@
           "text": "Configured a Node.js prebuild pipeline to auto-generate an ATS-ready PDF resume on every Vercel production deployment."
         }
       ],
-      "tags": ["Next.js", "React 19", "TypeScript", "Framer Motion", "Vercel"],
+      "tags": [
+        "Next.js",
+        "React 19",
+        "TypeScript",
+        "Framer Motion",
+        "Vercel"
+      ],
       "href": "https://sadiqshaikh-portfolio.vercel.app/",
       "hrefLabel": "Live",
       "repo": "https://github.com/Sadiq98/sadiq-portfolio",
       "repoLabel": "GitHub",
       "image": "/projects/portfolio.png"
     },
-        {
+    {
       "title": "StackPilot — AI-Assisted Platform",
       "cat": "fullstack",
       "kind": "Full-Stack & DevOps · In Progress",
@@ -167,6 +185,22 @@
         "TypeScript",
         "JWT",
         "CI/CD"
+      ],
+      "image": ""
+    },
+    {
+      "title": "Facial Recognition Based Attendance System",
+      "cat": "frontend",
+      "kind": "Desktop Application",
+      "status": "Completed",
+      "desc": "Desktop Application built with Unit Testing, OpenCV, LBPH, Python, Tkinter.",
+      "points": [],
+      "tags": [
+        "Unit Testing",
+        "OpenCV",
+        "LBPH",
+        "Python",
+        "Tkinter"
       ],
       "image": ""
     }
@@ -223,7 +257,7 @@
         "Sypha AI"
       ]
     },
-{
+    {
       "role": "Software Developer",
       "co": "Bitmantics",
       "url": "http://bitmantics.in/",

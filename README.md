@@ -29,7 +29,7 @@ These values are included in the public site bundle because the portfolio displa
 **Frontend-Focused Full-Stack Developer** · Mumbai, India
 
 ## Skills
-React · TypeScript · Next.js · Redux · MUI · Tailwind CSS · Vite · Micro-Frontends (MFEs) · XAML-to-React · Design Systems · REST APIs · SQL · Node.js · Express.js · MongoDB · JWT · Jest · Playwright · Azure DevOps · Git / GitHub · Sypha AI · Copilot · Claude
+React · TypeScript · Next.js · Redux · MUI · Tailwind CSS · Vite · Micro-Frontends (MFEs) · XAML-to-React · Design Systems · REST APIs · SQL · Node.js · Express.js · MongoDB · JWT · Jest · Playwright · Azure DevOps · Git / GitHub · Sypha AI · Copilot · Claude · Tkinter
 
 ## Experience
 - **Software Developer** — Finacus Solutions Pvt. Ltd. (Feb 2025 – Present)
@@ -37,9 +37,9 @@ React · TypeScript · Next.js · Redux · MUI · Tailwind CSS · Vite · Micro-
 - **Software Developer Intern** — Apical IT Solutions Ltd. (Jan 2022 – Jun 2022)
 
 ## Projects
-- **Phoenix Solutions** (Client Website · Live) — React, Vite, Tailwind CSS, Framer Motion
-- **Nykaa Fashion: Stories & Reels** (Product UX Case Study · Published) — Figma, UI/UX Design, Prototyping, User Research
-- **Developer Portfolio** (Next.js 15 App Router · Live) — Next.js, React 19, TypeScript, Framer Motion, Vercel
-- **StackPilot — AI-Assisted Platform** (Full-Stack & DevOps · In progress) — MongoDB, Express, React, Node.js, TypeScript, JWT, CI/CD
-- **Facial Recognition Based Attendance System** (Desktop Application · Completed) — Unit Testing, OpenCV, LBPH, Python
+- **Phoenix Solutions** (Client Website · Design to Production · Production) — React, Vite, Tailwind CSS, Framer Motion
+- **Nykaa Fashion: Stories & Reels** (Product UX Case Study · Figma · Case Study) — Figma, UI/UX Design, Prototyping, User Research
+- **Developer Portfolio (This Platform)** (Next.js 15 App Router · Vercel · Production) — Next.js, React 19, TypeScript, Framer Motion, Vercel
+- **StackPilot — AI-Assisted Platform** (Full-Stack & DevOps · In Progress · In progress) — MongoDB, Express, React, Node.js, TypeScript, JWT, CI/CD
+- **Facial Recognition Based Attendance System** (Desktop Application · Completed) — Unit Testing, OpenCV, LBPH, Python, Tkinter
 <!-- career-sync:profile:end -->
