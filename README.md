@@ -29,7 +29,7 @@ These values are included in the public site bundle because the portfolio displa
 **Frontend-Focused Software Developer** · Mumbai, India
 
 ## Skills
-React · TypeScript · Next.js · Redux · MUI · Tailwind CSS · Vite · Micro-Frontends (MFEs) · LLM
+React · TypeScript · Next.js · Redux · MUI · Tailwind CSS · Vite · Micro-Frontends (MFEs) · LLM · RAG
 
 ## Experience
 - **Software Developer** — Finacus Solutions Pvt. Ltd. (Feb 2025 – Present)
