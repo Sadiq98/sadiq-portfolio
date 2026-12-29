@@ -22,3 +22,17 @@ npm run dev
 Copy `.env.example` to `.env.local` and fill in the profile values. Configure the same `NEXT_PUBLIC_*` variables in the deployment environment before building.
 
 These values are included in the public site bundle because the portfolio displays them; environment variables keep them out of source files but do not make them secret.
+
+<!-- career-sync:profile:start -->
+## Career Profile
+
+**Frontend-Focused Software Developer** · Mumbai, India
+
+## Skills
+React · TypeScript · Next.js · Redux · MUI · Tailwind CSS · Vite · Micro-Frontends (MFEs) · LLM
+
+## Experience
+- **Software Developer** — Finacus Solutions Pvt. Ltd. (Feb 2025 – Present)
+- **Software Developer** — Bitmantics (Sep 2022 – Jan 2025)
+- **Software Developer Intern** — Apical IT Solutions Ltd. (Jan 2022 – Jun 2022)
+<!-- career-sync:profile:end -->
