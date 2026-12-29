@@ -1,6 +1,20 @@
 const fs = require("node:fs");
 const path = require("node:path");
 require("@next/env").loadEnvConfig(process.cwd());
+const managedReadme = path.join(__dirname, "..", "README.md");
+const managedResume = path.join(__dirname, "..", "public", "resume.pdf");
+
+if (
+  fs.existsSync(managedReadme) &&
+  fs.readFileSync(managedReadme, "utf8").includes("<!-- career-sync:profile:start -->")
+) {
+  if (!fs.existsSync(managedResume)) {
+    throw new Error("Career Sync profile is present, but public/resume.pdf is missing");
+  }
+  console.log("Using the Career Sync-managed resume PDF.");
+  process.exit(0);
+}
+
 const portfolio = require("../src/data/portfolio.json");
 const ui = require("../src/data/ui.json");
 
