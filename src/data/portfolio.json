@@ -71,9 +71,7 @@
         "Sprint Ownership",
         "Cross-Team Delivery",
         "Stakeholder Alignment",
-        "Mentoring & Reviews",
-        "Micro-Frontends (MFEs)",
-        "Tkinter"
+        "Mentoring & Reviews"
       ]
     }
   ],
@@ -223,8 +221,21 @@
       "cat": "fullstack",
       "kind": "FinTech Ops Portal",
       "status": "In progress",
-      "desc": "FinTech Ops Portal built with React, TypeScript, Vite, Micro-Frontends, Node.js, Express.js, MongoDB, JWT, Docker, Playwright, GitHub Actions.",
-      "points": [],
+      "desc": "Full-stack Loan & KYC Onboarding Operations Portal built with a monorepo architecture, Micro-Frontends, and enterprise Maker-Checker RBAC workflows.",
+      "points": [
+        {
+          "lead": "MFE & Core Banking UI",
+          "text": "Engineering a Vite + React + TypeScript host shell and federated KYC remote module with shared workspace types and accessible data-dense queues."
+        },
+        {
+          "lead": "Maker-Checker RBAC & API",
+          "text": "Building Node.js, Express.js, and MongoDB REST APIs with JWT auth, server-side segregation of duties, and append-only audit logs."
+        },
+        {
+          "lead": "Quality & CI/CD",
+          "text": "Setting up Docker Compose, Playwright E2E approval flows, and automated GitHub Actions checks."
+        }
+      ],
       "tags": [
         "React",
         "TypeScript",
@@ -239,10 +250,7 @@
         "GitHub Actions"
       ],
       "image": ""
-    },
-    
-      
-      
+    }
   ],
   "experience": [
     {
