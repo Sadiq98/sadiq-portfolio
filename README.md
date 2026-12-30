@@ -37,10 +37,15 @@ React · TypeScript · Next.js · Redux · MUI · Tailwind CSS · Vite · Micro-
 - **Software Developer Intern** — Apical IT Solutions Ltd. (Jan 2022 – Jun 2022)
 
 ## Projects
-- **Phoenix Solutions** (Client Website · Design to Production · Production) — React, Vite, Tailwind CSS, Framer Motion
-- **Nykaa Fashion: Stories & Reels** (Product UX Case Study · Figma · Case Study) — Figma, UI/UX Design, Prototyping, User Research
-- **Developer Portfolio (This Platform)** (Next.js 15 App Router · Vercel · Production) — Next.js, React 19, TypeScript, Framer Motion, Vercel
-- **StackPilot — AI-Assisted Platform** (Full-Stack & DevOps · In Progress · In progress) — MongoDB, Express, React, Node.js, TypeScript, JWT, CI/CD
-- **Facial Recognition Based Attendance System** (Desktop Application · Completed) — Unit Testing, OpenCV, LBPH, Python, Tkinter
+- **Phoenix Solutions** (Client Website · Live) — React, Vite, Tailwind CSS, Framer Motion
+- **Career Sync Ops** (AI Workflow Automation · Live) — TypeScript, Node.js, GitHub Actions, Vercel, Telegram Bot API, Gemini API, Zod
+- **Nykaa Fashion Concept** (UX Case Study · Live) — Figma, Design Systems, Prototyping, User Research
+- **My Portfolio** (Portfolio Website · Live) — Next.js, React, TypeScript, Framer Motion, Vercel
+- **Face Attendance App** (Desktop App · Live) — Python, OpenCV, Tkinter
+- **StackPilot Platform** (Fullstack Workspace · In progress) — MongoDB, Express.js, React, Node.js, TypeScript, JWT, GitHub Actions
+- **Nykaa Fashion: Stories & Reels** (Product UX Case Study · Published) — Figma, UI/UX Design, Prototyping, User Research
+- **Developer Portfolio** (Next.js 15 App Router · Live) — Next.js, React 19, TypeScript, Framer Motion, Vercel
+- **StackPilot — AI-Assisted Platform** (Full-Stack & DevOps · In progress) — MongoDB, Express, React, Node.js, TypeScript, JWT, CI/CD
+- **Facial Recognition Based Attendance System** (Desktop Application · Completed) — OpenCV, LBPH, Python, Tkinter
 - **Career Sync — AI-Driven Career Ops** (Desktop Application · Dec 2026 · Completed) — Next.js 15, TypeScript, Node.js, GitHub Actions, Serverless Webhooks, Vercel, Telegram Bot API, Gemini API, Zod, Playwright
 <!-- career-sync:profile:end -->
