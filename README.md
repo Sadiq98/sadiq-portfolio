@@ -45,7 +45,7 @@ React · TypeScript · Next.js · Redux · MUI · Tailwind CSS · Vite · Micro-
 - **StackPilot Platform** (Fullstack Workspace · In progress) — MongoDB, Express.js, React, Node.js, TypeScript, JWT, GitHub Actions
 - **Nykaa Fashion: Stories & Reels** (Product UX Case Study · Published) — Figma, UI/UX Design, Prototyping, User Research
 - **Developer Portfolio** (Next.js 15 App Router · Live) — Next.js, React 19, TypeScript, Framer Motion, Vercel
-- **StackPilot — AI-Assisted Platform** (Full-Stack & DevOps · In progress) — MongoDB, Express, React, Node.js, TypeScript, JWT, CI/CD
+- **FinOps Desk** (FinTech Ops Portal · In progress) — React, TypeScript, Vite, Micro-Frontends, Node.js, Express.js, MongoDB, JWT, Docker, Playwright, GitHub Actions
 - **Facial Recognition Based Attendance System** (Desktop Application · Completed) — OpenCV, LBPH, Python, Tkinter
 - **Career Sync — AI-Driven Career Ops** (Desktop Application · Dec 2026 · Completed) — Next.js 15, TypeScript, Node.js, GitHub Actions, Serverless Webhooks, Vercel, Telegram Bot API, Gemini API, Zod, Playwright
 <!-- career-sync:profile:end -->
