@@ -68,7 +68,7 @@ function section(title) {
 
 add("name", site.name);
 add("subtitle", site.title);
-add("body", `${site.location} | ${site.email} | ${ui.resume.whatsapp}: ${site.phoneCountryCode} ${site.whatsappPhone} | ${ui.resume.call}: ${site.phoneCountryCode} ${site.callPhone}`);
+add("body", `${site.location} | ${site.email} | ${ui.resume.whatsapp}: ${site.phoneCountryCode} ${site.whatsappPhone}: ${site.phoneCountryCode} ${site.callPhone}`);
 add("body", `${site.linkedin} | ${site.github}`);
 section(ui.resume.summary.toUpperCase());
 add("body", Array.isArray(site.summary) ? site.summary.join(" ") : site.summary);

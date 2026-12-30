@@ -44,7 +44,7 @@ const jsonLd = {
   "@type": "Person",
   name: site.name, jobTitle: site.title, url: site.url,
   email: site.email,
-  telephone: `${site.phoneCountryCode}${site.callPhone}`,
+  telephone: `${site.phoneCountryCode}`,
   address: {
     "@type": "PostalAddress",
     addressLocality: site.location.split(",")[0].trim(),
