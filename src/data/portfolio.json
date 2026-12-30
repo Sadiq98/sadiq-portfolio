@@ -71,7 +71,9 @@
         "Sprint Ownership",
         "Cross-Team Delivery",
         "Stakeholder Alignment",
-        "Mentoring & Reviews"
+        "Mentoring & Reviews",
+        "Micro-Frontends (MFEs)",
+        "Tkinter"
       ]
     }
   ],
@@ -81,29 +83,20 @@
       "cat": "frontend",
       "kind": "Client Website",
       "status": "Live",
-      "desc": "Multi-page React website for a Mumbai smart-living and IT services firm, built end-to-end with responsive layouts and direct WhatsApp lead capture.",
-      "points": [
-        {
-          "lead": "Frontend Architecture",
-          "text": "Built modular pages and smooth transitions using React, Vite, Tailwind CSS, and Framer Motion."
-        },
-        {
-          "lead": "Performance & Responsive UX",
-          "text": "Applied route-based lazy loading and responsive grids for fast mobile and desktop rendering."
-        },
-        {
-          "lead": "Lead Capture",
-          "text": "Integrated direct WhatsApp inquiry flows to convert visitors into quick business leads."
-        }
+      "desc": "Client Website built with React, Vite, Tailwind CSS, Framer Motion.",
+      "points": [],
+      "tags": [
+        "React",
+        "Vite",
+        "Tailwind CSS",
+        "Framer Motion"
       ],
-      "tags": ["React", "Vite", "Tailwind CSS", "Framer Motion"],
       "href": "https://psolutions.co.in/",
       "hrefLabel": "Live",
       "repo": "https://github.com/Sadiq98/phoenix-solutions",
       "repoLabel": "GitHub",
       "image": "/projects/phoenix.png"
     },
-
     {
       "title": "Career Sync Ops",
       "cat": "automation",
@@ -141,7 +134,6 @@
       "repoLabel": "GitHub",
       "image": "/projects/career.png"
     },
-
     {
       "title": "Nykaa Fashion Concept",
       "cat": "ux",
@@ -158,7 +150,12 @@
           "text": "Documented interactive Figma prototypes alongside a published Medium product study."
         }
       ],
-      "tags": ["Figma", "Design Systems", "Prototyping", "User Research"],
+      "tags": [
+        "Figma",
+        "Design Systems",
+        "Prototyping",
+        "User Research"
+      ],
       "href": "https://medium.com/@sadiq-shaikh/unleashing-the-potential-of-stories-and-reels-increasing-user-engagement-and-sales-in-the-nykaa-4f87483a749?sharedUserId=sadiq-shaikh",
       "hrefLabel": "Medium",
       "image": "/projects/nykaa.jpeg"
@@ -179,7 +176,13 @@
           "text": "Configured a Node.js prebuild step to generate a fresh ATS-ready PDF resume on every Vercel production deploy."
         }
       ],
-      "tags": ["Next.js", "React", "TypeScript", "Framer Motion", "Vercel"],
+      "tags": [
+        "Next.js",
+        "React",
+        "TypeScript",
+        "Framer Motion",
+        "Vercel"
+      ],
       "href": "https://sadiqshaikh-portfolio.vercel.app/",
       "hrefLabel": "Live",
       "repo": "https://github.com/Sadiq98/sadiq-portfolio",
@@ -206,45 +209,109 @@
           "text": "Prevents duplicate entries per session and exports timestamped attendance sheets."
         }
       ],
-      "tags": ["Python", "OpenCV", "Tkinter"],
+      "tags": [
+        "Python",
+        "OpenCV",
+        "Tkinter"
+      ],
       "repo": "https://github.com/Sadiq98/Attendance-System-using-OpenCv",
       "repoLabel": "GitHub",
       "image": "/projects/attendance.png"
     },
     {
-  "title": "FinOps Desk",
-  "cat": "fullstack",
-  "kind": "FinTech Ops Portal",
-  "status": "In progress",
-  "desc": "Full-stack Loan & KYC Onboarding Operations Portal built with a monorepo architecture, Micro-Frontends, and enterprise Maker-Checker RBAC workflows.",
-  "points": [
-    {
-      "lead": "MFE & Core Banking UI",
-      "text": "Engineering a Vite + React + TypeScript host shell and federated KYC remote module with shared workspace types and accessible data-dense queues."
+      "title": "FinOps Desk",
+      "cat": "fullstack",
+      "kind": "FinTech Ops Portal",
+      "status": "In progress",
+      "desc": "FinTech Ops Portal built with React, TypeScript, Vite, Micro-Frontends, Node.js, Express.js, MongoDB, JWT, Docker, Playwright, GitHub Actions.",
+      "points": [],
+      "tags": [
+        "React",
+        "TypeScript",
+        "Vite",
+        "Micro-Frontends",
+        "Node.js",
+        "Express.js",
+        "MongoDB",
+        "JWT",
+        "Docker",
+        "Playwright",
+        "GitHub Actions"
+      ],
+      "image": ""
     },
     {
-      "lead": "Maker-Checker RBAC & API",
-      "text": "Building Node.js, Express.js, and MongoDB REST APIs with JWT auth, server-side segregation of duties, and append-only audit logs."
+      "title": "Nykaa Fashion: Stories & Reels",
+      "cat": "ux",
+      "kind": "Product UX Case Study",
+      "status": "Published",
+      "desc": "Product UX Case Study built with Figma, UI/UX Design, Prototyping, User Research.",
+      "points": [],
+      "tags": [
+        "Figma",
+        "UI/UX Design",
+        "Prototyping",
+        "User Research"
+      ],
+      "image": ""
     },
     {
-      "lead": "Quality & CI/CD",
-      "text": "Setting up Docker Compose, Playwright E2E approval flows, and automated GitHub Actions checks."
+      "title": "Developer Portfolio",
+      "cat": "frontend",
+      "kind": "Next.js 15 App Router",
+      "status": "Live",
+      "desc": "Next.js 15 App Router built with Next.js, React 19, TypeScript, Framer Motion, Vercel.",
+      "points": [],
+      "tags": [
+        "Next.js",
+        "React 19",
+        "TypeScript",
+        "Framer Motion",
+        "Vercel"
+      ],
+      "image": ""
+    },
+    {
+      "title": "Facial Recognition Based Attendance System",
+      "cat": "frontend",
+      "kind": "Desktop Application",
+      "status": "Completed",
+      "desc": "Desktop Application built with OpenCV, LBPH, Python, Tkinter.",
+      "points": [],
+      "tags": [
+        "OpenCV",
+        "LBPH",
+        "Python",
+        "Tkinter"
+      ],
+      "image": ""
+    },
+    {
+      "title": "Career Sync — AI-Driven Career Ops",
+      "cat": "frontend",
+      "kind": "Desktop Application · Dec 2026",
+      "status": "Completed",
+      "desc": "Built a Next.js 15 developer portfolio backed by a JSON-driven single source of truth, then engineered Career Sync to automate end-to-end updates—adding/removing projects, skills, and experience via plain-English commands on a custom Telegram Bot. Designed a serverless event-driven pipeline (Vercel webhook → GitHub Actions repository_dispatch) powered by an LLM intent router with Zod schema validation and exponential backoff retries to safely apply structured changes, trigger CI/CD rebuilds, and auto-regenerate ATS-ready PDF resumes. Automated scheduled multi-source job discovery (cron) across remote job APIs (Remotive, Arbeitnow, RemoteOK) with skill/location filtering, deduplication, and one-command Telegram alerts aggregating pre-filtered search links for 8 major job portals. Developed a local Playwright CDP automation helper attaching to an authenticated Chrome session for one-key clipboard syncing of profile sections (Headline, Summary, Skills, Experience, Education) without credential exposure or headless bot-detection risks.",
+      "points": [
+        {
+          "lead": "Overview",
+          "text": "Built a Next.js 15 developer portfolio backed by a JSON-driven single source of truth, then engineered Career Sync to automate end-to-end updates—adding/removing projects, skills, and experience via plain-English commands on a custom Telegram Bot. Designed a serverless event-driven pipeline (Vercel webhook → GitHub Actions repository_dispatch) powered by an LLM intent router with Zod schema validation and exponential backoff retries to safely apply structured changes, trigger CI/CD rebuilds, and auto-regenerate ATS-ready PDF resumes. Automated scheduled multi-source job discovery (cron) across remote job APIs (Remotive, Arbeitnow, RemoteOK) with skill/location filtering, deduplication, and one-command Telegram alerts aggregating pre-filtered search links for 8 major job portals. Developed a local Playwright CDP automation helper attaching to an authenticated Chrome session for one-key clipboard syncing of profile sections (Headline, Summary, Skills, Experience, Education) without credential exposure or headless bot-detection risks."
+        }
+      ],
+      "tags": [
+        "Next.js 15",
+        "TypeScript",
+        "Node.js",
+        "GitHub Actions",
+        "Serverless Webhooks",
+        "Vercel",
+        "Telegram Bot API",
+        "Gemini API",
+        "Zod",
+        "Playwright"
+      ],
+      "image": ""
     }
-  ],
-  "tags": [
-    "React",
-    "TypeScript",
-    "Vite",
-    "Micro-Frontends",
-    "Node.js",
-    "Express.js",
-    "MongoDB",
-    "JWT",
-    "Docker",
-    "Playwright",
-    "GitHub Actions"
-  ]
-}
   ],
   "experience": [
     {
@@ -352,7 +419,12 @@
           "text": "Implemented Azure authentication flows and REST API integrations under senior developer code reviews."
         }
       ],
-      "stack": ["React", "Azure DevOps", "REST APIs", "Git / GitHub"]
+      "stack": [
+        "React",
+        "Azure DevOps",
+        "REST APIs",
+        "Git / GitHub"
+      ]
     }
   ],
   "education": [
