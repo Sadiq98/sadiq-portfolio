@@ -212,31 +212,39 @@
       "image": "/projects/attendance.png"
     },
     {
-      "title": "StackPilot Platform",
-      "cat": "fullstack",
-      "kind": "Fullstack Workspace",
-      "status": "In progress",
-      "desc": "Work-in-progress full-stack workspace combining JWT authentication, automated CI/CD pipelines, and AI-assisted development workflows.",
-      "points": [
-        {
-          "lead": "API & Auth",
-          "text": "Building Express.js REST endpoints, MongoDB schemas, and JWT authentication for a React and TypeScript client."
-        },
-        {
-          "lead": "Automation",
-          "text": "Integrating AI-assisted scaffolding and automated checks within GitHub Actions."
-        }
-      ],
-      "tags": [
-        "MongoDB",
-        "Express.js",
-        "React",
-        "Node.js",
-        "TypeScript",
-        "JWT",
-        "GitHub Actions"
-      ]
+  "title": "FinOps Desk",
+  "cat": "fullstack",
+  "kind": "FinTech Ops Portal",
+  "status": "In progress",
+  "desc": "Full-stack Loan & KYC Onboarding Operations Portal built with a monorepo architecture, Micro-Frontends, and enterprise Maker-Checker RBAC workflows.",
+  "points": [
+    {
+      "lead": "MFE & Core Banking UI",
+      "text": "Engineering a Vite + React + TypeScript host shell and federated KYC remote module with shared workspace types and accessible data-dense queues."
+    },
+    {
+      "lead": "Maker-Checker RBAC & API",
+      "text": "Building Node.js, Express.js, and MongoDB REST APIs with JWT auth, server-side segregation of duties, and append-only audit logs."
+    },
+    {
+      "lead": "Quality & CI/CD",
+      "text": "Setting up Docker Compose, Playwright E2E approval flows, and automated GitHub Actions checks."
     }
+  ],
+  "tags": [
+    "React",
+    "TypeScript",
+    "Vite",
+    "Micro-Frontends",
+    "Node.js",
+    "Express.js",
+    "MongoDB",
+    "JWT",
+    "Docker",
+    "Playwright",
+    "GitHub Actions"
+  ]
+}
   ],
   "experience": [
     {
