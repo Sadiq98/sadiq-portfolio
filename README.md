@@ -42,4 +42,5 @@ React · TypeScript · Next.js · Redux · MUI · Tailwind CSS · Vite · Micro-
 - **Developer Portfolio (This Platform)** (Next.js 15 App Router · Vercel · Production) — Next.js, React 19, TypeScript, Framer Motion, Vercel
 - **StackPilot — AI-Assisted Platform** (Full-Stack & DevOps · In Progress · In progress) — MongoDB, Express, React, Node.js, TypeScript, JWT, CI/CD
 - **Facial Recognition Based Attendance System** (Desktop Application · Completed) — Unit Testing, OpenCV, LBPH, Python, Tkinter
+- **Career Sync — AI-Driven Career Ops** (Desktop Application · Dec 2026 · Completed) — Next.js 15, TypeScript, Node.js, GitHub Actions, Serverless Webhooks, Vercel, Telegram Bot API, Gemini API, Zod, Playwright
 <!-- career-sync:profile:end -->

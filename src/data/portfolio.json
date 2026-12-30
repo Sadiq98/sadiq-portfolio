@@ -203,6 +203,32 @@
         "Tkinter"
       ],
       "image": ""
+    },
+    {
+      "title": "Career Sync — AI-Driven Career Ops",
+      "cat": "frontend",
+      "kind": "Desktop Application · Dec 2026",
+      "status": "Completed",
+      "desc": "Built a Next.js 15 developer portfolio backed by a JSON-driven single source of truth, then engineered Career Sync to automate end-to-end updates—adding/removing projects, skills, and experience via plain-English commands on a custom Telegram Bot. Designed a serverless event-driven pipeline (Vercel webhook → GitHub Actions repository_dispatch) powered by an LLM intent router with Zod schema validation and exponential backoff retries to safely apply structured changes, trigger CI/CD rebuilds, and auto-regenerate ATS-ready PDF resumes. Automated scheduled multi-source job discovery (cron) across remote job APIs (Remotive, Arbeitnow, RemoteOK) with skill/location filtering, deduplication, and one-command Telegram alerts aggregating pre-filtered search links for 8 major job portals. Developed a local Playwright CDP automation helper attaching to an authenticated Chrome session for one-key clipboard syncing of profile sections (Headline, Summary, Skills, Experience, Education) without credential exposure or headless bot-detection risks.",
+      "points": [
+        {
+          "lead": "Overview",
+          "text": "Built a Next.js 15 developer portfolio backed by a JSON-driven single source of truth, then engineered Career Sync to automate end-to-end updates—adding/removing projects, skills, and experience via plain-English commands on a custom Telegram Bot. Designed a serverless event-driven pipeline (Vercel webhook → GitHub Actions repository_dispatch) powered by an LLM intent router with Zod schema validation and exponential backoff retries to safely apply structured changes, trigger CI/CD rebuilds, and auto-regenerate ATS-ready PDF resumes. Automated scheduled multi-source job discovery (cron) across remote job APIs (Remotive, Arbeitnow, RemoteOK) with skill/location filtering, deduplication, and one-command Telegram alerts aggregating pre-filtered search links for 8 major job portals. Developed a local Playwright CDP automation helper attaching to an authenticated Chrome session for one-key clipboard syncing of profile sections (Headline, Summary, Skills, Experience, Education) without credential exposure or headless bot-detection risks."
+        }
+      ],
+      "tags": [
+        "Next.js 15",
+        "TypeScript",
+        "Node.js",
+        "GitHub Actions",
+        "Serverless Webhooks",
+        "Vercel",
+        "Telegram Bot API",
+        "Gemini API",
+        "Zod",
+        "Playwright"
+      ],
+      "image": ""
     }
   ],
   "experience": [
