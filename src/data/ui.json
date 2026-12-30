@@ -94,8 +94,7 @@
     "current": "Current",
     "yearsSuffix": "4+ years",
     "viewCredential": "View certificate",
-    "viewCredentialAria": "View {name} certificate",
-    "callAria": "Call {phone}"
+    "viewCredentialAria": "View {name} certificate"
   },
 "filters": [
     [
@@ -162,7 +161,6 @@
   "resume": {
     "back": "← Portfolio",
     "whatsapp": "WhatsApp",
-    "call": "Call",
     "summary": "Summary",
     "skills": "Skills",
     "experience": "Experience",

@@ -6,6 +6,7 @@ import type {
   SkillCategory,
 } from "@/data/portfolio";
 import ui from "@/data/ui.json";
+import { asset } from "@/lib/assets";
 
 export function ResumeIdentity({ site }: { site: SiteProfile }) {
   return (
@@ -13,14 +14,19 @@ export function ResumeIdentity({ site }: { site: SiteProfile }) {
       <h1>{site.name}</h1>
       <p className="rt">{site.title}</p>
       <p>
-        {site.location} · {site.email} · {ui.resume.whatsapp}: {site.phoneCountryCode} {site.whatsappPhone} · {ui.resume.call}: {site.phoneCountryCode} {site.callPhone}
+        {site.location} · {site.email} · {ui.resume.whatsapp}:{" "}
+        {site.phoneCountryCode} {site.whatsappPhone} :{" "}
       </p>
       <p>
-        <a href={site.linkedin} target="_blank" rel="noopener noreferrer">
+        <a
+          href={asset(site.linkedin)}
+          target="_blank"
+          rel="noopener noreferrer"
+        >
           {site.linkedin.replace("https://", "")}
         </a>
         {" · "}
-        <a href={site.github} target="_blank" rel="noopener noreferrer">
+        <a href={asset(site.github)} target="_blank" rel="noopener noreferrer">
           {site.github.replace("https://", "")}
         </a>
       </p>
@@ -59,7 +65,9 @@ export function ResumeSections({
       {experience.map((item) => (
         <div className="item" key={item.co}>
           <div className="jh">
-            <h3>{item.role}, {item.co} ({item.where})</h3>
+            <h3>
+              {item.role}, {item.co} ({item.where})
+            </h3>
             <span>{item.when}</span>
           </div>
           <ul>
