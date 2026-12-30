@@ -1,36 +1,26 @@
-# Sample workflow for building and deploying a Next.js site to GitHub Pages
-#
-# To get started with Next.js see: https://nextjs.org/docs/getting-started
-#
 name: Deploy Next.js site to Pages
 
 on:
-  # Runs on pushes targeting the default branch
   push:
     branches: ["main"]
-
-  # Allows you to run this workflow manually from the Actions tab
   workflow_dispatch:
 
-# Sets permissions of the GITHUB_TOKEN to allow deployment to GitHub Pages
 permissions:
   contents: read
   pages: write
   id-token: write
 
-# Allow only one concurrent deployment, skipping runs queued between the run in-progress and latest queued.
-# However, do NOT cancel in-progress runs as we want to allow these production deployments to complete.
 concurrency:
   group: "pages"
   cancel-in-progress: false
 
 jobs:
-  # Build job
   build:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
         uses: actions/checkout@v4
+
       - name: Detect package manager
         id: detect-package-manager
         run: |
@@ -48,58 +38,56 @@ jobs:
             echo "Unable to determine package manager"
             exit 1
           fi
+
       - name: Setup Node
         uses: actions/setup-node@v4
         with:
           node-version: "22"
           cache: ${{ steps.detect-package-manager.outputs.manager }}
+
       - name: Setup Pages
         uses: actions/configure-pages@v5
-        with:
-          # Automatically inject basePath in your Next.js configuration file and disable
-          # server side image optimization (https://nextjs.org/docs/api-reference/next/image#unoptimized).
-          #
-          # You may remove this line if you want to manage the configuration yourself.
-          static_site_generator: next
+        # Removed `static_site_generator: next` so it doesn't corrupt your custom next.config.mjs
+
       - name: Restore cache
         uses: actions/cache@v4
         with:
           path: |
             .next/cache
-          # Generate a new cache whenever packages or source files change.
           key: ${{ runner.os }}-nextjs-${{ hashFiles('**/package-lock.json', '**/yarn.lock') }}-${{ hashFiles('**.[jt]s', '**.[jt]sx') }}
-          # If source files changed but packages didn't, rebuild from a prior cache.
           restore-keys: |
             ${{ runner.os }}-nextjs-${{ hashFiles('**/package-lock.json', '**/yarn.lock') }}-
+
       - name: Install dependencies
         run: ${{ steps.detect-package-manager.outputs.manager }} ${{ steps.detect-package-manager.outputs.command }}
+
       - name: Build with Next.js
         env:
-          NEXT_PUBLIC_SITE_URL: https://sadiqshaikh-portfolio.vercel.app
-          NEXT_PUBLIC_SITE_NAME: Sadiq Shaikh
-          NEXT_PUBLIC_SITE_INITIALS: SS
-          NEXT_PUBLIC_SITE_AVATAR: /profile.jpg
-          NEXT_PUBLIC_SITE_AVATAR1: /profile1.jpg
-          NEXT_PUBLIC_SITE_TITLE: "Software Engineer"
-          NEXT_PUBLIC_SITE_LOCATION: "Mumbai, India"
-          NEXT_PUBLIC_PHONE_COUNTRY_CODE: +91
-          NEXT_PUBLIC_EMAIL: sadiqshaikh98ss@gmail.com
-          NEXT_PUBLIC_WHATSAPP_PHONE: 9967286418
-          NEXT_PUBLIC_WHATSAPP_URL: https://wa.me/919967286418
-          NEXT_PUBLIC_LINKEDIN_URL: https://www.linkedin.com/in/sadiq-shaikh-/
-          NEXT_PUBLIC_GITHUB_URL: https://github.com/Sadiq98
-          NEXT_PUBLIC_PHOENIX_LIVE_URL: https://psolutions.co.in/
-          NEXT_PUBLIC_SITE_DESCRIPTION: "Frontend-focused Software Engineer (4+ years) specializing in React, TypeScript, and enterprise core banking interfaces."
+          NEXT_PUBLIC_GITHUB_PAGES: ${{ secrets.NEXT_PUBLIC_GITHUB_PAGES }}          
+          NEXT_PUBLIC_SITE_URL: ${{ secrets.NEXT_PUBLIC_SITE_URL }}
+          NEXT_PUBLIC_SITE_NAME: ${{ secrets.NEXT_PUBLIC_SITE_NAME }}
+          NEXT_PUBLIC_SITE_INITIALS: ${{ secrets.NEXT_PUBLIC_SITE_INITIALS }}
+          NEXT_PUBLIC_SITE_AVATAR: ${{ secrets.NEXT_PUBLIC_SITE_AVATAR }}
+          NEXT_PUBLIC_SITE_AVATAR1: ${{ secrets.NEXT_PUBLIC_SITE_AVATAR1 }}
+          NEXT_PUBLIC_SITE_TITLE: ${{ secrets.NEXT_PUBLIC_SITE_TITLE }}
+          NEXT_PUBLIC_SITE_LOCATION: ${{ secrets.NEXT_PUBLIC_SITE_LOCATION }}
+          NEXT_PUBLIC_PHONE_COUNTRY_CODE: ${{ secrets.NEXT_PUBLIC_PHONE_COUNTRY_CODE }}
+          NEXT_PUBLIC_EMAIL: ${{ secrets.NEXT_PUBLIC_EMAIL }}
+          NEXT_PUBLIC_WHATSAPP_PHONE: ${{ secrets.NEXT_PUBLIC_WHATSAPP_PHONE }}
+          NEXT_PUBLIC_WHATSAPP_URL: ${{ secrets.NEXT_PUBLIC_WHATSAPP_URL }}
+          NEXT_PUBLIC_LINKEDIN_URL: ${{ secrets.NEXT_PUBLIC_LINKEDIN_URL }}
+          NEXT_PUBLIC_GITHUB_URL: ${{ secrets.NEXT_PUBLIC_GITHUB_URL }}
+          NEXT_PUBLIC_PHOENIX_LIVE_URL: ${{ secrets.NEXT_PUBLIC_PHOENIX_LIVE_URL }}
+          NEXT_PUBLIC_SITE_DESCRIPTION: ${{ secrets.NEXT_PUBLIC_SITE_DESCRIPTION }}
           NEXT_PUBLIC_PROFILE_SUMMARY_1: "Frontend-focused Full-Stack Developer with 4+ years of experience shipping production web apps with React, TypeScript, Next.js, Redux Toolkit, Tailwind CSS, MUI, and Vite—backed by Node.js, REST APIs, MongoDB/SQL, Jest/Playwright, Azure DevOps, and AI-assisted workflows."
           NEXT_PUBLIC_PROFILE_SUMMARY_2: "Currently engineering FinCORE core banking interfaces across 20+ banks at Finacus Solutions, migrating legacy XAML screens to modern React for onboarding, KYC, loans, and RBAC. Previously delivered client platforms across healthcare, education, and e-commerce (+35% traffic, +25% retention). Holds an MCA (VESIT) and a UX Design certification (Growth School)."
-          GITHUB_PAGES: "true"
         run: ${{ steps.detect-package-manager.outputs.runner }} next build
+
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
         with:
           path: ./out
 
-  # Deployment job
   deploy:
     environment:
       name: github-pages
