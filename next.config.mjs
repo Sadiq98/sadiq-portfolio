@@ -1,4 +1,5 @@
-const isGitHubPages = process.env.GITHUB_PAGES === "true";
+
+const isGitHubPages = process.env.GITHUB_PAGES === true;
 const basePath = isGitHubPages ? "/sadiq-portfolio" : "";
 
 /** @type {import('next').NextConfig} */
