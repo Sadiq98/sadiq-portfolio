@@ -39,26 +39,27 @@ export type HighlightBullet = {
   text: string;
 };
 
-export type Experience = {
+export interface Experience {
   role: string;
   co: string;
+  url?: string; // company website
   where: string;
   when: string;
-  current: boolean;
-  bullets: HighlightBullet[];
+  current?: boolean;
+  bullets: { lead: string; text: string }[];
   stack: string[];
-};
+}
 
 export const experience: Experience[] = portfolioJson.experience;
 
 export type Project = {
   title: string;
-  cat: "frontend" | "ux" | "fullstack" | "academic";
+  cat: "all" | "frontend" | "ux" | "fullstack" | "desktop" | "automation";
   kind: string;
   desc: string;
   points: HighlightBullet[];
   tags: string[];
-  status?: "Production" | "In progress" | "Case Study" | "Planned" | "Academic";
+  status?: "Live" | "In progress" | "Planned" ;
   href?: string;
   hrefLabel?: string;
   repo?: string;

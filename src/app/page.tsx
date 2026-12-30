@@ -11,6 +11,7 @@ import {
   CertsAndEducation,
   ContactIntro,
   SectionHeading,
+  ExperienceList,
 } from "@/components/client";
 import {
   site,
@@ -41,15 +42,19 @@ export default function Home() {
               <h1>{site.name}</h1>
               <p className="role">{ui.labels.heroRole}</p>
               <div className="lead">
-                {Array.isArray(site.summary)
-                  ? site.summary.map((line) => <p key={line}>{line}</p>)
-                  : <p>{site.summary}</p>}
+                {Array.isArray(site.summary) ? (
+                  site.summary.map((line) => <p key={line}>{line}</p>)
+                ) : (
+                  <p>{site.summary}</p>
+                )}
               </div>
               <div className="cta">
                 <a className="btn p" href="#projects">
-                  {ui.labels.viewFeatured} <Icon name="arrow" size={16} />
+                  {ui.labels.viewFeatured} <Icon name="arrow-down" size={16} />
                 </a>
-                <ResumeDrawer className="btn">{ui.labels.resumePreview}</ResumeDrawer>
+                <ResumeDrawer className="btn">
+                  {ui.labels.resumePreview}
+                </ResumeDrawer>
                 <a
                   className="btn"
                   href={site.linkedin}
@@ -97,48 +102,10 @@ export default function Home() {
               eyebrow={ui.labels.experienceEyebrow}
               title={ui.labels.experienceTitle}
             />
-            <ol className="tl timeline">
-              {experience.map((item) => (
-                <li key={item.co}>
-                  <Reveal>
-                    <div className="job-card">
-                      <div className="jh">
-                        <div>
-                          <h3>
-                            {item.role}
-                            {item.current && (
-                              <span className="chip live">{ui.labels.current}</span>
-                            )}
-                          </h3>
-                          <p className="co">
-                            {item.co} · {item.where}
-                          </p>
-                        </div>
-                        <time className="when">{item.when}</time>
-                      </div>
-                      <ul>
-                        {item.bullets.map((bullet) => (
-                          <li key={bullet.lead}>
-                            <strong>{bullet.lead}:</strong> {bullet.text}
-                          </li>
-                        ))}
-                      </ul>
-                      <div className="chips">
-                        {item.stack.map((tag) => (
-                          <span className="chip" key={tag}>
-                            {tag}
-                          </span>
-                        ))}
-                      </div>
-                    </div>
-                  </Reveal>
-                </li>
-              ))}
-            </ol>
+            <ExperienceList items={experience} />
           </div>
         </section>
 
-        
         <section id="projects">
           <div className="wrap">
             <SectionHeading
@@ -187,8 +154,8 @@ export default function Home() {
       <footer>
         <div className="wrap fw">
           <span>
-            {ui.labels.copyrightSymbol} {new Date().getFullYear()} {site.name} · {ui.labels.footerRole} ·{" "}
-            {ui.labels.footerLocation}
+            {ui.labels.copyrightSymbol} {new Date().getFullYear()} {site.name} ·{" "}
+            {ui.labels.footerRole} · {ui.labels.footerLocation}
           </span>
           <span className="footer-social">
             <a href={site.linkedin} target="_blank" rel="noopener noreferrer">

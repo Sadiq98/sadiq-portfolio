@@ -11,51 +11,53 @@
       "title": "Core Frontend",
       "items": [
         "React",
+        "Next.js",
+        "TypeScript",
+        "JavaScript",
         "Redux",
         "MUI",
         "Tailwind CSS",
-        "Vite",
-        "TypeScript",
-        "Next.js"
+        "Vite"
       ]
     },
     {
       "icon": "layers",
-      "title": "Architecture & UI Systems",
+      "title": "Architecture & Design",
       "items": [
         "XAML-to-React",
+        "Micro-Frontends",
         "Design Systems",
-        "Performance Optimization",
-        "Code Splitting / Lazy Loading",
-        "Accessibility (WCAG)",
-        "Figma / UI/UX"
+        "Core Web Vitals",
+        "Code Splitting",
+        "WCAG",
+        "Figma"
       ]
     },
     {
       "icon": "server",
-      "title": "Backend & Delivery",
+      "title": "Backend & Databases",
       "badge": "(Working Knowledge)",
       "items": [
-        "REST APIs",
-        "SQL",
-        "Git / GitHub",
-        "Azure DevOps",
         "Node.js",
         "Express.js",
         "MongoDB",
+        "SQL",
+        "REST APIs",
         "JWT",
-        "Micro-Frontends (MFEs)",
-        "Jest",
-        "Tkinter"
+        "Python"
       ]
     },
     {
       "icon": "shield",
-      "title": "Testing & AI Workflows",
+      "title": "DevOps, QA & AI",
       "items": [
-        "Unit Testing (Jest)",
+        "Git / GitHub",
+        "Azure DevOps",
+        "Vercel",
+        "Jest",
         "Playwright",
-        "User Acceptance Testing (UAT)",
+        "UAT",
+        "Gemini API",
         "Sypha AI",
         "Copilot",
         "Claude"
@@ -63,13 +65,13 @@
     },
     {
       "icon": "users",
-      "title": "Leadership & Collaboration",
+      "title": "Delivery & Leadership",
       "layout": "strip",
       "items": [
-        "Cross-Functional Delivery",
-        "Agile / Sprint Ownership",
+        "Sprint Ownership",
+        "Cross-Team Delivery",
         "Stakeholder Alignment",
-        "Mentoring & Code Reviews"
+        "Mentoring & Reviews"
       ]
     }
   ],
@@ -77,84 +79,107 @@
     {
       "title": "Phoenix Solutions",
       "cat": "frontend",
-      "kind": "Client Website · Design to Production",
-      "status": "Production",
-      "desc": "Multi-page React delivery from design to production, combining responsive performance improvements with WhatsApp lead capture.",
+      "kind": "Client Website",
+      "status": "Live",
+      "desc": "Multi-page React website for a Mumbai smart-living and IT services firm, built end-to-end with responsive layouts and direct WhatsApp lead capture.",
       "points": [
         {
           "lead": "Frontend Architecture",
-          "text": "Built reusable, animated pages with React, Vite, Tailwind CSS, and Framer Motion."
+          "text": "Built modular pages and smooth transitions using React, Vite, Tailwind CSS, and Framer Motion."
         },
         {
           "lead": "Performance & Responsive UX",
-          "text": "Applied lazy loading and responsive layouts to improve delivery across mobile and desktop."
+          "text": "Applied route-based lazy loading and responsive grids for fast mobile and desktop rendering."
         },
         {
           "lead": "Lead Capture",
-          "text": "Integrated WhatsApp contact flows to help visitors connect with the business."
+          "text": "Integrated direct WhatsApp inquiry flows to convert visitors into quick business leads."
         }
       ],
-      "tags": [
-        "React",
-        "Vite",
-        "Tailwind CSS",
-        "Framer Motion"
-      ],
+      "tags": ["React", "Vite", "Tailwind CSS", "Framer Motion"],
       "href": "https://psolutions.co.in/",
       "hrefLabel": "Live",
       "repo": "https://github.com/Sadiq98/phoenix-solutions",
       "repoLabel": "GitHub",
       "image": "/projects/phoenix.png"
     },
+
     {
-      "title": "Nykaa Fashion: Stories & Reels",
-      "cat": "ux",
-      "kind": "Product UX Case Study · Figma",
-      "status": "Case Study",
-      "desc": "A mobile UX concept for shoppable Stories and Reels in fashion discovery.",
+      "title": "Career Sync Ops",
+      "cat": "automation",
+      "kind": "AI Workflow Automation",
+      "status": "Live",
+      "desc": "Telegram-driven automation over JSON portfolio data for remote edits, PDF rebuilds, multi-portal job alerts, and clipboard sync.",
       "points": [
         {
-          "lead": "UX Flow",
-          "text": "Designed a shoppable Stories and Reels concept for mobile fashion discovery."
+          "lead": "Webhook Deployments",
+          "text": "Forwards bot commands via Vercel webhooks to GitHub Actions to update JSON data and rebuild PDFs automatically."
         },
         {
-          "lead": "Case Study",
-          "text": "Documented the concept in Figma and a published Medium case study."
+          "lead": "Schema Validation",
+          "text": "Combines Gemini API intent routing with Zod validation and retry backoff before committing changes."
+        },
+        {
+          "lead": "Role Alerts",
+          "text": "Runs scheduled job scans with deduplication and delivers filtered multi-portal digests to Telegram."
+        },
+        {
+          "lead": "Local Clipboard Sync",
+          "text": "Attaches Playwright to an active Chrome session for one-key clipboard copies without storing passwords."
         }
       ],
       "tags": [
-        "Figma",
-        "UI/UX Design",
-        "Prototyping",
-        "User Research"
+        "TypeScript",
+        "Node.js",
+        "GitHub Actions",
+        "Vercel",
+        "Telegram Bot API",
+        "Gemini API",
+        "Zod"
       ],
+      "repo": "https://github.com/Sadiq98/career-sync",
+      "repoLabel": "GitHub",
+      "image": "/projects/career.png"
+    },
+
+    {
+      "title": "Nykaa Fashion Concept",
+      "cat": "ux",
+      "kind": "UX Case Study",
+      "status": "Live",
+      "desc": "Mobile UX concept introducing shoppable short-video Stories and Reels to streamline fashion discovery and boost engagement.",
+      "points": [
+        {
+          "lead": "Interaction Design",
+          "text": "Mapped vertical video discovery flows tied directly to product detail views and quick add-to-bag actions."
+        },
+        {
+          "lead": "Case Study",
+          "text": "Documented interactive Figma prototypes alongside a published Medium product study."
+        }
+      ],
+      "tags": ["Figma", "Design Systems", "Prototyping", "User Research"],
       "href": "https://medium.com/@sadiq-shaikh/unleashing-the-potential-of-stories-and-reels-increasing-user-engagement-and-sales-in-the-nykaa-4f87483a749?sharedUserId=sadiq-shaikh",
       "hrefLabel": "Medium",
       "image": "/projects/nykaa.jpeg"
     },
     {
-      "title": "Developer Portfolio (This Platform)",
+      "title": "My Portfolio",
       "cat": "frontend",
-      "kind": "Next.js 15 App Router · Vercel",
-      "status": "Production",
-      "desc": "Responsive developer portfolio engineered with Next.js 15, React 19, TypeScript, and Framer Motion, deployed on Vercel.",
+      "kind": "Portfolio Website",
+      "status": "Live",
+      "desc": "Personal portfolio and print-ready resume built with Next.js, React, TypeScript, Framer Motion, and an automated PDF build pipeline.",
       "points": [
         {
-          "lead": "Modern Next.js Stack",
-          "text": "Built with Next.js App Router, React 19, TypeScript, Framer Motion, dynamic OG share images, and structured SEO metadata."
+          "lead": "App Architecture",
+          "text": "Built with Next.js App Router, React, TypeScript, Framer Motion, dynamic OpenGraph images, and structured SEO metadata."
         },
         {
-          "lead": "Automated Build & Deploy",
-          "text": "Configured a Node.js prebuild pipeline to auto-generate an ATS-ready PDF resume on every Vercel production deployment."
+          "lead": "Resume Pipeline",
+          "text": "Configured a Node.js prebuild step to generate a fresh ATS-ready PDF resume on every Vercel production deploy."
         }
       ],
-      "tags": [
-        "Next.js",
-        "React 19",
-        "TypeScript",
-        "Framer Motion",
-        "Vercel"
-      ],
+      "tags": ["Next.js", "React", "TypeScript", "Framer Motion", "Vercel"],
       "href": "https://sadiqshaikh-portfolio.vercel.app/",
       "hrefLabel": "Live",
       "repo": "https://github.com/Sadiq98/sadiq-portfolio",
@@ -162,106 +187,89 @@
       "image": "/projects/portfolio.png"
     },
     {
-      "title": "StackPilot — AI-Assisted Platform",
-      "cat": "fullstack",
-      "kind": "Full-Stack & DevOps · In Progress",
-      "status": "In progress",
-      "desc": "A work-in-progress MERN platform exploring secure JWT authentication, automated CI/CD, and AI-assisted development workflows.",
+      "title": "Face Attendance App",
+      "cat": "desktop",
+      "kind": "Desktop App",
+      "status": "Live",
+      "desc": "CPU-friendly Python desktop application that logs attendance from live webcam recognition without requiring a GPU.",
       "points": [
         {
-          "lead": "Full-Stack Architecture",
-          "text": "Building REST APIs with Node.js and Express, MongoDB data models, and a React/TypeScript client with JWT authentication."
+          "lead": "Computer Vision",
+          "text": "Detects and recognizes faces using OpenCV and LBPH models optimized for standard CPU hardware."
         },
         {
-          "lead": "AI & Pipeline Automation",
-          "text": "Exploring AI-assisted test generation and code scaffolding alongside automated CI/CD workflows."
+          "lead": "Tkinter Interface",
+          "text": "Provides screens for user enrollment, model retraining, and live recognition previews."
+        },
+        {
+          "lead": "Session Logging",
+          "text": "Prevents duplicate entries per session and exports timestamped attendance sheets."
+        }
+      ],
+      "tags": ["Python", "OpenCV", "Tkinter"],
+      "repo": "https://github.com/Sadiq98/Attendance-System-using-OpenCv",
+      "repoLabel": "GitHub",
+      "image": "/projects/attendance.png"
+    },
+    {
+      "title": "StackPilot Platform",
+      "cat": "fullstack",
+      "kind": "Fullstack Workspace",
+      "status": "In progress",
+      "desc": "Work-in-progress full-stack workspace combining JWT authentication, automated CI/CD pipelines, and AI-assisted development workflows.",
+      "points": [
+        {
+          "lead": "API & Auth",
+          "text": "Building Express.js REST endpoints, MongoDB schemas, and JWT authentication for a React and TypeScript client."
+        },
+        {
+          "lead": "Automation",
+          "text": "Integrating AI-assisted scaffolding and automated checks within GitHub Actions."
         }
       ],
       "tags": [
         "MongoDB",
-        "Express",
+        "Express.js",
         "React",
         "Node.js",
         "TypeScript",
         "JWT",
-        "CI/CD"
-      ],
-      "image": ""
-    },
-    {
-      "title": "Facial Recognition Based Attendance System",
-      "cat": "frontend",
-      "kind": "Desktop Application",
-      "status": "Completed",
-      "desc": "Desktop Application built with Unit Testing, OpenCV, LBPH, Python, Tkinter.",
-      "points": [],
-      "tags": [
-        "Unit Testing",
-        "OpenCV",
-        "LBPH",
-        "Python",
-        "Tkinter"
-      ],
-      "image": ""
-    },
-    {
-      "title": "Career Sync — AI-Driven Career Ops",
-      "cat": "frontend",
-      "kind": "Desktop Application · Dec 2026",
-      "status": "Completed",
-      "desc": "Built a Next.js 15 developer portfolio backed by a JSON-driven single source of truth, then engineered Career Sync to automate end-to-end updates—adding/removing projects, skills, and experience via plain-English commands on a custom Telegram Bot. Designed a serverless event-driven pipeline (Vercel webhook → GitHub Actions repository_dispatch) powered by an LLM intent router with Zod schema validation and exponential backoff retries to safely apply structured changes, trigger CI/CD rebuilds, and auto-regenerate ATS-ready PDF resumes. Automated scheduled multi-source job discovery (cron) across remote job APIs (Remotive, Arbeitnow, RemoteOK) with skill/location filtering, deduplication, and one-command Telegram alerts aggregating pre-filtered search links for 8 major job portals. Developed a local Playwright CDP automation helper attaching to an authenticated Chrome session for one-key clipboard syncing of profile sections (Headline, Summary, Skills, Experience, Education) without credential exposure or headless bot-detection risks.",
-      "points": [
-        {
-          "lead": "Overview",
-          "text": "Built a Next.js 15 developer portfolio backed by a JSON-driven single source of truth, then engineered Career Sync to automate end-to-end updates—adding/removing projects, skills, and experience via plain-English commands on a custom Telegram Bot. Designed a serverless event-driven pipeline (Vercel webhook → GitHub Actions repository_dispatch) powered by an LLM intent router with Zod schema validation and exponential backoff retries to safely apply structured changes, trigger CI/CD rebuilds, and auto-regenerate ATS-ready PDF resumes. Automated scheduled multi-source job discovery (cron) across remote job APIs (Remotive, Arbeitnow, RemoteOK) with skill/location filtering, deduplication, and one-command Telegram alerts aggregating pre-filtered search links for 8 major job portals. Developed a local Playwright CDP automation helper attaching to an authenticated Chrome session for one-key clipboard syncing of profile sections (Headline, Summary, Skills, Experience, Education) without credential exposure or headless bot-detection risks."
-        }
-      ],
-      "tags": [
-        "Next.js 15",
-        "TypeScript",
-        "Node.js",
-        "GitHub Actions",
-        "Serverless Webhooks",
-        "Vercel",
-        "Telegram Bot API",
-        "Gemini API",
-        "Zod",
-        "Playwright"
-      ],
-      "image": ""
+        "GitHub Actions"
+      ]
     }
   ],
   "experience": [
     {
       "role": "Software Developer",
       "co": "Finacus Solutions Pvt. Ltd.",
-      "where": "Mumbai · Full-time · Enterprise FinTech",
+      "url": "https://www.finacus.co.in/",
+      "where": "Mumbai · Enterprise FinTech",
       "when": "Feb 2025 – Present",
       "current": true,
       "bullets": [
         {
-          "lead": "XAML-to-React Migration & UI Modernization",
-          "text": "Converted legacy XAML screens to React across 20+ banks for customer onboarding, Know Your Customer (KYC), loans, and Role-Based Access Control (RBAC), refining UI layout, accessibility, and visual polish."
+          "lead": "Core Banking UI",
+          "text": "Migrated legacy XAML screens to React across 20+ banks, covering onboarding, KYC, loans, and role-based access control."
         },
         {
-          "lead": "Vite Migration & Micro-Frontend Architecture",
-          "text": "Migrated the codebase to Vite for faster load times and split the monolith into modular Micro-Frontends (MFEs)—isolating failures so a single module cannot crash the entire app, while enabling independent builds and parallel deployments."
+          "lead": "Modular Architecture",
+          "text": "Migrated the codebase to Vite and split the monolith into Micro-Frontends (MFEs), isolating failures and enabling independent builds and parallel deployments."
         },
         {
-          "lead": "Testing & AI-Assisted Workflows",
-          "text": "Expanded Jest unit tests and Playwright end-to-end (E2E) suites, using Sypha AI to streamline refactoring, test-case generation, and unit testing (~30% faster turnaround)."
+          "lead": "QA & AI Workflows",
+          "text": "Expanded Jest and Playwright test coverage using Sypha AI, cutting refactoring and test-prep effort by ~30%."
         },
         {
-          "lead": "Azure Releases & Branch Management",
-          "text": "Manage Azure DevOps CI/CD pipelines, merge code from dev to master branches, generate independent release builds, and coordinate handoffs with testing and implementation teams through User Acceptance Testing (UAT)."
+          "lead": "Release Pipelines",
+          "text": "Manage Azure DevOps CI/CD pipelines, branch merges, release artifacts, and bank UAT handoffs."
         },
         {
-          "lead": "Production & Financial Year-End Support",
-          "text": "Provide direct production support to banks, including critical overnight March 31 financial year-end cutoffs to resolve live issues and keep core banking operations running reliably."
+          "lead": "Year-End Production Support",
+          "text": "Own live bank incident resolution, including overnight financial year-end cutoff windows."
         },
         {
-          "lead": "Mentoring & Ownership",
-          "text": "Mentor 4 junior developers on React patterns, Git branching workflows, and build pipelines while owning sprint deliverables with backend, QA, and bank stakeholders."
+          "lead": "Mentoring",
+          "text": "Mentor 4 junior engineers on React patterns, Git branching workflows, and sprint delivery."
         }
       ],
       "stack": [
@@ -273,11 +281,10 @@
         "Micro-Frontends",
         "XAML-to-React",
         "Design Systems",
-        "WCAG / Core Web Vitals",
         "REST APIs",
         "SQL",
         "Jest",
-        "Playwright (E2E)",
+        "Playwright",
         "Azure DevOps",
         "Git / GitHub",
         "Sypha AI"
@@ -285,27 +292,27 @@
     },
     {
       "role": "Software Developer",
-      "co": "Bitmantics",
+      "co": "Bitmantics Solutions",
       "url": "http://bitmantics.in/",
-      "where": "Thane – Mumbai · Web Development & Design",
+      "where": "Thane · Web Development & Design",
       "when": "Sep 2022 – Jan 2025",
       "current": false,
       "bullets": [
         {
-          "lead": "React Development & UI/UX Ownership",
-          "text": "Designed and engineered responsive React web applications end-to-end—handling wireframes, UI/UX layouts in Figma, and production builds across healthcare, education, e-commerce, and B2B clients."
+          "lead": "React & UI/UX Delivery",
+          "text": "Designed and engineered responsive React web applications end-to-end—handling wireframes, UI/UX layouts in Figma, and production builds for healthcare, education, retail, and B2B clients."
         },
         {
-          "lead": "Traffic & Retention Growth",
-          "text": "Drove a ~35% increase in website traffic and ~25% higher user retention through SEO-friendly frontend architecture, Core Web Vitals optimization, and UX enhancements."
+          "lead": "Growth & Performance",
+          "text": "Increased organic traffic by ~35% and user retention by ~25% through Core Web Vitals optimization, SEO-friendly frontend architecture, and UX enhancements."
         },
         {
-          "lead": "Reusable UI & Performance",
-          "text": "Built modular component libraries with Tailwind CSS and Material UI to accelerate feature delivery, while applying code splitting and lazy loading to improve initial load performance."
+          "lead": "Shared Component Library",
+          "text": "Built reusable Tailwind CSS and MUI components alongside route-level code splitting to accelerate feature delivery and improve initial load times."
         },
         {
-          "lead": "API Integration & Release Workflows",
-          "text": "Partnered with digital marketing and backend teams to integrate REST APIs and maintain Git-based release workflows."
+          "lead": "API Integration & Releases",
+          "text": "Integrated REST APIs and managed Git-based release workflows alongside marketing and backend teams."
         }
       ],
       "stack": [
@@ -314,36 +321,30 @@
         "UI/UX Design",
         "Figma",
         "Tailwind CSS",
-        "Material UI",
+        "MUI",
         "REST APIs",
-        "SEO / Performance",
-        "Git"
+        "Core Web Vitals",
+        "Git / GitHub"
       ]
     },
     {
       "role": "Software Developer Intern",
       "co": "Apical IT Solutions Ltd.",
-      "where": "Mumbai · Internship (During MCA)",
+      "url": "https://www.apicalsolutions.com/",
+      "where": "Mumbai · Internship",
       "when": "Jan 2022 – Jun 2022",
       "current": false,
       "bullets": [
         {
-          "lead": "SecDynamic (EDOB) SaaS Platform",
-          "text": "Developed responsive React and Bootstrap interfaces for SecDynamic, a cloud-based Electronic Daily Occurrence Book (EDOB) SaaS replacing paper logs with real-time alerts, reports, and activity tracking for the security guarding industry."
+          "lead": "SaaS Frontend",
+          "text": "Built responsive React interfaces for a cloud logbook platform digitizing manual guard registers."
         },
         {
-          "lead": "Cloud Auth & API Integration",
-          "text": "Implemented Azure authentication flows and integrated REST APIs for multi-device web access while collaborating via Git workflows under senior engineering mentorship."
+          "lead": "Auth & API Integration",
+          "text": "Implemented Azure authentication flows and REST API integrations under senior developer code reviews."
         }
       ],
-      "stack": [
-        "React",
-        "Bootstrap",
-        "Microsoft Azure",
-        "Azure Auth",
-        "REST APIs",
-        "Git"
-      ]
+      "stack": ["React", "Azure DevOps", "REST APIs", "Git / GitHub"]
     }
   ],
   "education": [
@@ -357,7 +358,7 @@
       "t": "Bachelor of Science (B.Sc.) in Information Technology",
       "d": "Laxman Devram Sonawane College · University of Mumbai",
       "when": "2015 – 2018",
-      "meta": "Event Volunteer, Phoenix Tech Fest"
+      "meta": "Volunteer, Phoenix Fest"
     }
   ],
   "certifications": [

@@ -97,7 +97,7 @@
     "viewCredentialAria": "View {name} certificate",
     "callAria": "Call {phone}"
   },
-  "filters": [
+"filters": [
     [
       "all",
       "All"
@@ -111,8 +111,16 @@
       "Full-stack"
     ],
     [
+      "automation",
+      "Automation & AI"
+    ],
+    [
       "ux",
       "UI/UX"
+    ],
+    [
+      "desktop",
+      "Desktop"
     ]
   ],
   "form": {
