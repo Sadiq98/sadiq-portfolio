@@ -25,7 +25,6 @@ export const site = {
     "NEXT_PUBLIC_WHATSAPP_PHONE",
     process.env.NEXT_PUBLIC_WHATSAPP_PHONE,
   ),
-  callPhone: requiredPublicEnv("NEXT_PUBLIC_CALL_PHONE", process.env.NEXT_PUBLIC_CALL_PHONE),
   whatsapp: requiredPublicEnv(
     "NEXT_PUBLIC_WHATSAPP_URL",
     process.env.NEXT_PUBLIC_WHATSAPP_URL,

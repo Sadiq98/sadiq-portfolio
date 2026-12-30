@@ -1,7 +1,18 @@
+
+const isGitHubPages = process.env.GITHUB_PAGES === "true";
+const basePath = isGitHubPages ? "/sadiq-portfolio" : "";
+
 /** @type {import('next').NextConfig} */
-export default {
+const nextConfig = {
   output: "export",
-  images: { unoptimized: true },
-  reactStrictMode: true,
-  poweredByHeader: false,
+  basePath,
+  assetPrefix: basePath ? `${basePath}/` : undefined,
+  images: {
+    unoptimized: true,
+  },
+  env: {
+    NEXT_PUBLIC_BASE_PATH: basePath,
+  },
 };
+
+export default nextConfig;

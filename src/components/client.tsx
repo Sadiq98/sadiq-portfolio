@@ -1,4 +1,5 @@
 "use client";
+import { asset } from "@/lib/assets";
 import {
   AnimatePresence,
   MotionConfig,
@@ -508,7 +509,7 @@ export function SkillIcon({
 
   return (
     <img
-      src={urls[idx]}
+      src={asset(urls[idx])}
       alt=""
       aria-hidden="true"
       width={size}
@@ -678,7 +679,7 @@ export function Header({
         >
           <Image
             className="brand-avatar"
-            src={site.avatar}
+            src={asset(site.avatar)}
             alt=""
             width={44}
             height={44}
@@ -858,7 +859,7 @@ function ProjectPreview({
         </div>
       ) : showImage ? (
         <img
-          src={project.image}
+          src={asset(project.image)}
           alt=""
           className="preview-img"
           loading="lazy"
@@ -1335,7 +1336,7 @@ export function HeroOrbit({
   return (
     <aside className="orbit" aria-label={label}>
       <div className="orb-core">
-        {avatar ? <img src={avatar} alt="" /> : null}
+        {avatar ? <img src={asset(avatar)} alt="" /> : null}
         {stat ? <b>{stat}</b> : null}
       </div>
       {ring(RING_IN, "in")}
@@ -1358,7 +1359,7 @@ function OrbitTechnologyIcon({ name, slug }: { name: string; slug: string }) {
   return (
     <img
       className={INV.has(slug) ? "inv" : undefined}
-      src={`${DEV}/${slug}/${slug}-original.svg`}
+      src={asset(`${DEV}/${slug}/${slug}-original.svg`)}
       alt=""
       loading="lazy"
       onError={() => setFailed(true)}
@@ -1441,7 +1442,7 @@ export function CertsAndEducation({
               {c.image && (
                 <img
                   className="ce-thumb"
-                  src={c.image}
+                  src={asset(c.image)}
                   alt={ui.labels.certificateImageAlt.replace("{name}", c.t)}
                   loading="lazy"
                 />

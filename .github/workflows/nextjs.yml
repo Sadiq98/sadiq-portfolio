@@ -85,7 +85,6 @@ jobs:
           NEXT_PUBLIC_PHONE_COUNTRY_CODE: +91
           NEXT_PUBLIC_EMAIL: sadiqshaikh98ss@gmail.com
           NEXT_PUBLIC_WHATSAPP_PHONE: 9967286418
-          NEXT_PUBLIC_CALL_PHONE: 9619175032
           NEXT_PUBLIC_WHATSAPP_URL: https://wa.me/919967286418
           NEXT_PUBLIC_LINKEDIN_URL: https://www.linkedin.com/in/sadiq-shaikh-/
           NEXT_PUBLIC_GITHUB_URL: https://github.com/Sadiq98
@@ -93,6 +92,7 @@ jobs:
           NEXT_PUBLIC_SITE_DESCRIPTION: "Frontend-focused Software Engineer (4+ years) specializing in React, TypeScript, and enterprise core banking interfaces."
           NEXT_PUBLIC_PROFILE_SUMMARY_1: "Frontend-focused Full-Stack Developer with 4+ years of experience shipping production web apps with React, TypeScript, Next.js, Redux Toolkit, Tailwind CSS, MUI, and Vite—backed by Node.js, REST APIs, MongoDB/SQL, Jest/Playwright, Azure DevOps, and AI-assisted workflows."
           NEXT_PUBLIC_PROFILE_SUMMARY_2: "Currently engineering FinCORE core banking interfaces across 20+ banks at Finacus Solutions, migrating legacy XAML screens to modern React for onboarding, KYC, loans, and RBAC. Previously delivered client platforms across healthcare, education, and e-commerce (+35% traffic, +25% retention). Holds an MCA (VESIT) and a UX Design certification (Growth School)."
+          GITHUB_PAGES: "true"
         run: ${{ steps.detect-package-manager.outputs.runner }} next build
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3

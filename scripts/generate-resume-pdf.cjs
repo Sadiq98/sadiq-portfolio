@@ -31,7 +31,6 @@ const site = {
   email: requiredPublicEnv("NEXT_PUBLIC_EMAIL"),
   phoneCountryCode: requiredPublicEnv("NEXT_PUBLIC_PHONE_COUNTRY_CODE"),
   whatsappPhone: requiredPublicEnv("NEXT_PUBLIC_WHATSAPP_PHONE"),
-  callPhone: requiredPublicEnv("NEXT_PUBLIC_CALL_PHONE"),
   linkedin: requiredPublicEnv("NEXT_PUBLIC_LINKEDIN_URL"),
   github: requiredPublicEnv("NEXT_PUBLIC_GITHUB_URL"),
   summary: ui.labels.heroSummary,
